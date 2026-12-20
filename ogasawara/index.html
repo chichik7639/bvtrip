@@ -178,6 +178,7 @@ body{font-family:'Noto Sans TC',sans-serif;color:var(--text);background:var(--bg
 .video-wrap{border-radius:var(--rs);overflow:hidden;background:#0d3550;aspect-ratio:9/16;}
 .video-wrap.wide{grid-column:span 2;aspect-ratio:16/9;}
 .video-wrap video{width:100%;height:100%;object-fit:cover;display:block;}
+.video-grid .video-wrap:last-child:nth-child(odd):not(.wide){grid-column:1/-1;justify-self:center;width:calc(50% - 4px);}
 
 /* ── COST ── */
 .cost-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.25rem;}
@@ -347,11 +348,6 @@ body{font-family:'Noto Sans TC',sans-serif;color:var(--text);background:var(--bg
     <div class="video-wrap">
       <video autoplay muted loop playsinline>
         <source src="video_614151831421714792-RJuXFmBG.MP4" type="video/mp4">
-      </video>
-    </div>
-    <div class="video-wrap">
-      <video autoplay muted loop playsinline>
-        <source src="video_614151825046110618-eJHg4kmd.MP4" type="video/mp4">
       </video>
     </div>
   </div>
