@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奄美大島 抹香鯨共游遠征 — BV.trip</title>
+<meta name="description" content="跟著 Blue Vista Dive 前往奄美大島，在世界自然遺產海域與抹香鯨浮潛共游。全球少數可以浮潛與抹香鯨近距離相遇的地點之一。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --navy:   #0A1628;
+  --navy2:  #0f1f3a;
+  --navy3:  #162d50;
+  --teal:   #0ABFBC;
+  --teal2:  #08a0a0;
+  --white:  #f4f8fa;
+  --gray:   rgba(244,248,250,0.65);
+  --gray2:  rgba(244,248,250,0.35);
+  --border: rgba(10,191,188,0.2);
+  --serif:  'Cormorant Garamond', 'Noto Serif TC', serif;
+  --sans:   'Noto Sans TC', sans-serif;
+}
+
+body { background: var(--navy); color: var(--white); font-family: var(--sans); font-weight: 300; line-height: 1.8; overflow-x: hidden; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { color: #3dd6d6; }
+p { color: var(--gray); line-height: 1.9; margin-bottom: 1rem; font-size: 0.92rem; }
+p:last-child { margin-bottom: 0; }
+img { max-width: 100%; display: block; }
+
+/* NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(10,22,40,0.95), transparent); transition: background 0.4s; }
+.nav.scrolled { background: rgba(10,22,40,0.98); border-bottom: 1px solid var(--border); }
+.nav-brand { font-family: var(--serif); font-size: 0.95rem; letter-spacing: 0.1em; color: var(--teal); }
+.nav-back { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gray2); transition: color 0.3s; }
+.nav-back:hover { color: var(--white); }
+
+/* HERO */
+.hero { position: relative; height: 100vh; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.hero-overlay { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to bottom, rgba(10,22,40,0.3) 0%, rgba(10,22,40,0.05) 30%, rgba(10,22,40,0.5) 65%, rgba(10,22,40,0.95) 100%); }
+.hero-content { position: relative; z-index: 3; padding: 0 2.5rem 4rem; max-width: 760px; }
+.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.4em; color: var(--teal); margin-bottom: 1rem; font-weight: 400; display: block; }
+.hero-quote { font-family: var(--serif); font-size: clamp(1rem, 2.5vw, 1.3rem); font-weight: 300; font-style: italic; color: rgba(244,248,250,0.8); line-height: 1.7; margin-bottom: 1.8rem; }
+.hero-quote em { font-style: normal; color: var(--teal); }
+.hero-title { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; line-height: 1.2; color: var(--white); margin-bottom: 0.5rem; }
+.hero-sub { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--gray2); margin-bottom: 2rem; font-weight: 400; }
+.hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.hero-stat { text-align: center; }
+.hero-stat-n { font-family: var(--serif); font-size: 2rem; color: var(--teal); display: block; line-height: 1; }
+.hero-stat-l { font-size: 0.62rem; letter-spacing: 0.12em; color: var(--gray2); margin-top: 0.2rem; display: block; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-p { padding: 0.75rem 2rem; background: var(--teal); color: var(--navy); font-size: 0.8rem; letter-spacing: 0.1em; font-weight: 500; display: inline-block; transition: all 0.3s; }
+.btn-p:hover { background: #0dd4d0; color: var(--navy); transform: translateY(-1px); }
+.btn-o { padding: 0.75rem 2rem; border: 1px solid rgba(244,248,250,0.35); color: rgba(244,248,250,0.8); font-size: 0.8rem; letter-spacing: 0.1em; display: inline-block; transition: all 0.3s; }
+.btn-o:hover { border-color: var(--white); color: var(--white); }
+.hero-scroll { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; color: var(--gray2); font-size: 0.58rem; letter-spacing: 0.25em; z-index: 3; }
+.hero-scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, rgba(10,191,188,0.6), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* LAYOUT */
+.section { padding: 6rem 2.5rem; max-width: 960px; margin: 0 auto; }
+.section--dark { background: var(--navy2); padding: 6rem 0; }
+.section--dark .section-inner { max-width: 960px; margin: 0 auto; padding: 0 2.5rem; }
+.section--accent { background: var(--navy3); padding: 6rem 0; }
+.section--accent .section-inner { max-width: 960px; margin: 0 auto; padding: 0 2.5rem; }
+.section-label { font-size: 0.6rem; letter-spacing: 0.4em; color: var(--teal); text-transform: uppercase; display: block; margin-bottom: 1rem; font-weight: 400; }
+.section-title { font-family: var(--serif); font-size: clamp(1.6rem, 3.5vw, 2.5rem); font-weight: 400; line-height: 1.35; color: var(--white); margin-bottom: 1.5rem; }
+.section-subtitle { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; color: var(--white); margin-bottom: 0.6rem; }
+.divider { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); }
+
+/* PHOTO */
+.photo-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 1.5rem 0; }
+.photo-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.6rem; margin: 1.5rem 0; }
+.photo-grid-hero { display: grid; grid-template-columns: 2fr 1fr; gap: 0.6rem; margin: 1.5rem 0; }
+.photo-grid-2 img, .photo-grid-3 img, .photo-grid-hero img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.photo-grid-hero .photo-main { aspect-ratio: 3/2; }
+.photo-caption { font-size: 0.65rem; letter-spacing: 0.08em; color: var(--gray2); margin-top: 0.4rem; text-align: center; }
+.photo-full { width: 100%; margin: 1.5rem 0; }
+.photo-full img { width: 100%; max-height: 480px; object-fit: cover; }
+
+/* STORY */
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 2rem; }
+.story-text p { margin-bottom: 1.2rem; }
+.feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin: 3rem 0; }
+.feature-row.reverse { direction: rtl; }
+.feature-row.reverse > * { direction: ltr; }
+.feature-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+/* WHALE BOX */
+.whale-box { border: 1px solid var(--border); padding: 2rem; margin-top: 2rem; background: rgba(10,191,188,0.04); }
+.whale-box-title { font-family: var(--serif); font-size: 0.8rem; letter-spacing: 0.15em; color: var(--teal); text-transform: uppercase; margin-bottom: 1rem; display: block; }
+
+/* CHECKLIST */
+.checklist { list-style: none; margin: 1rem 0; }
+.checklist li { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.55rem 0; border-bottom: 1px solid rgba(10,191,188,0.1); color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+.checklist li::before { content: '—'; color: var(--teal); flex-shrink: 0; }
+.checklist li:last-child { border-bottom: none; }
+
+/* ITINERARY */
+.itin-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.itin-table th { text-align: left; padding: 0.7rem 1rem; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--teal); border-bottom: 1px solid var(--border); font-weight: 400; }
+.itin-table td { padding: 0.9rem 1rem; font-size: 0.85rem; color: var(--gray); border-bottom: 1px solid rgba(10,191,188,0.07); vertical-align: top; line-height: 1.65; }
+.itin-table tr:hover td { background: rgba(10,191,188,0.03); }
+.day { font-family: var(--serif); color: var(--teal); font-size: 1rem; white-space: nowrap; }
+
+/* COST */
+.cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+.cost-box { border: 1px solid var(--border); padding: 1.5rem; }
+.cost-box-title { font-size: 0.65rem; letter-spacing: 0.15em; color: var(--teal); text-transform: uppercase; margin-bottom: 1rem; display: block; font-weight: 400; }
+.cost-list { list-style: none; }
+.cost-list li { font-size: 0.84rem; color: var(--gray); padding: 0.4rem 0; border-bottom: 1px solid rgba(10,191,188,0.07); display: flex; gap: 0.6rem; line-height: 1.5; }
+.cost-list li::before { content: '✓'; color: var(--teal2); flex-shrink: 0; font-size: 0.8rem; }
+.cost-list.excl li::before { content: '✕'; color: var(--gray2); }
+.cost-list li:last-child { border-bottom: none; }
+.notice { border: 1px solid rgba(10,191,188,0.15); background: rgba(10,191,188,0.03); padding: 1.2rem 1.5rem; margin-top: 1.5rem; font-size: 0.75rem; color: var(--gray2); line-height: 1.9; }
+
+/* DESTINATION */
+.dest-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; margin: 2rem 0; }
+.dest-stat { text-align: center; padding: 1.5rem; border: 1px solid var(--border); }
+.dest-stat + .dest-stat { border-left: none; }
+.dest-stat-n { font-family: var(--serif); font-size: 2rem; color: var(--teal); display: block; line-height: 1; }
+.dest-stat-u { font-size: 0.9rem; color: var(--teal); }
+.dest-stat-l { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--gray2); margin-top: 0.3rem; display: block; }
+
+/* ISLAND */
+.island-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.6rem; margin: 1.5rem 0; }
+.island-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.island-card { border: 1px solid var(--border); padding: 1.5rem; margin-top: 1rem; display: flex; gap: 1.2rem; align-items: flex-start; }
+.island-card-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+/* ELIGIBILITY */
+.elig-box { border: 1px solid var(--border); padding: 1.5rem; }
+.elig-title { font-size: 0.65rem; letter-spacing: 0.15em; color: var(--teal); text-transform: uppercase; margin-bottom: 1rem; display: block; font-weight: 400; }
+
+/* FAQ */
+.faq { margin-top: 1.5rem; border-top: 1px solid var(--border); }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q { width: 100%; padding: 1.1rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: var(--serif); font-size: 0.95rem; color: var(--white); cursor: pointer; background: none; border: none; text-align: left; transition: color 0.3s; }
+.faq-q:hover { color: var(--teal); }
+.faq-icon { color: var(--teal); font-size: 1.1rem; flex-shrink: 0; }
+.faq-a { font-size: 0.85rem; color: var(--gray); line-height: 1.85; max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.3s; }
+.faq-a.open { max-height: 300px; padding-bottom: 1.2rem; }
+
+/* CTA */
+.cta-section { text-align: center; padding: 7rem 2.5rem; background: var(--navy2); border-top: 1px solid var(--border); position: relative; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(10,191,188,0.06), transparent); }
+.cta-section > * { position: relative; }
+.cta-title { font-family: var(--serif); font-size: clamp(1.5rem,4vw,2.5rem); font-weight: 400; color: var(--white); margin-bottom: 1rem; line-height: 1.35; }
+.cta-sub { font-size: 0.88rem; color: var(--gray); max-width: 440px; margin: 0 auto 2rem; }
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cta-note { margin-top: 1.5rem; font-size: 0.65rem; letter-spacing: 0.08em; color: var(--gray2); }
+
+/* FOOTER */
+footer { background: var(--navy); border-top: 1px solid var(--border); padding: 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-brand { font-family: var(--serif); color: var(--teal); font-size: 0.9rem; }
+.footer-copy { font-size: 0.68rem; color: var(--gray2); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.85s ease, transform 0.85s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero-content { padding: 0 1.5rem 3rem; }
+  .section { padding: 4rem 1.5rem; }
+  .section--dark .section-inner, .section--accent .section-inner { padding: 0 1.5rem; }
+  .section--dark, .section--accent { padding: 4rem 0; }
+  .story-grid, .feature-row, .feature-row.reverse, .cost-grid { grid-template-columns: 1fr; gap: 2rem; direction: ltr; }
+  .photo-grid-2, .photo-grid-3, .photo-grid-hero { grid-template-columns: 1fr; }
+  .dest-stats { grid-template-columns: 1fr; }
+  .dest-stat + .dest-stat { border-left: 1px solid var(--border); border-top: none; }
+  .island-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 1.5rem; }
+  .cta-section { padding: 5rem 1.5rem; }
+  footer { flex-direction: column; align-items: flex-start; }
+  .nav { padding: 0.9rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="https://bvtrip.bluevistadive.com/" class="nav-brand">BV.trip</a>
+  <a href="https://bluevistadive.com" class="nav-back">← bluevistadive.com</a>
+</nav>
+
+<!-- HERO — 抹香鯨影片背景 -->
+<div class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="whale-vertical.jpg">
+    <source src="hero_bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">BV.trip — AMAMI OSHIMA</span>
+    <p class="hero-quote">
+      靜止在深藍裡，屏住呼吸。<br>
+      牠從幽暗處緩緩游來——<br>
+      <em>地球上最大的有齒動物。</em>
+    </p>
+    <div class="hero-title">奄美大島<br><strong>抹香鯨共游遠征</strong></div>
+    <div class="hero-sub">SPERM WHALE SNORKELING EXPEDITION · 世界自然遺產海域 · 季節限定</div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-n">4–10月</span>
+        <span class="hero-stat-l">限定季節</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">18m</span>
+        <span class="hero-stat-l">平均體長</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-n">極少</span>
+        <span class="hero-stat-l">全球可共游地點</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-p">立即詢問 ↗</a>
+      <a href="#itinerary" class="btn-o">查看行程</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div>SCROLL</div>
+</div>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="story-grid">
+    <div class="story-text reveal">
+      <span class="section-label">About This Expedition</span>
+      <div class="section-title">不只是浮潛。<br>是一次與巨獸<br>共處的時光。</div>
+      <p>BV.trip 奄美大島行程，跟小笠原和與那國一樣——不是觀光套裝，而是跟著我們一起出發，過夜，等待，滑入。</p>
+      <p>奄美大島每年 4 月至 10 月，抹香鯨群會出現在島嶼近海。牠們在水面換氣、社交、漂浮。透過聲納設備鎖定位置後，我們以浮潛方式，靜靜滑入牠們的世界。</p>
+      <p>牠的叫聲可以在水下傳遞數百公里。當你懸浮在藍色裡，也許能感受到那震動胸腔的頻率。</p>
+    </div>
+    <div class="reveal">
+      <img loading="lazy" decoding="async" src="whale-vertical.jpg" alt="抹香鯨水面換氣" style="width:100%;aspect-ratio:3/4;object-fit:cover">
+      <div class="photo-caption">奄美大島外海 · 抹香鯨 / Blue Vista Dive</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHALE -->
+<div class="section--dark">
+  <div class="section-inner">
+    <span class="section-label reveal">Species</span>
+    <div class="section-title reveal">抹香鯨<br>Physeter macrocephalus</div>
+
+    <div class="photo-grid-hero reveal">
+      <img loading="lazy" decoding="async" src="whale-side.jpg" alt="抹香鯨側面特寫" class="photo-main" style="object-fit:cover">
+      <img loading="lazy" decoding="async" src="whale-surface.jpg" alt="抹香鯨水面換氣" style="object-fit:cover">
+    </div>
+
+    <div class="story-grid">
+      <div class="reveal">
+        <p>地球上現存最大的有齒動物。雄性可達 18 公尺、57 噸，方形的大頭佔體長三分之一，其中裝滿了用於回聲定位的鯨蠟器官。</p>
+        <p>牠們能潛至 1,000 公尺以上深度捕食大王烏賊，是哺乳類中潛水最深的物種之一。每次下潛後，牠們需要在水面換氣並休息較長時間——這是我們得以接近的機會視窗。</p>
+      </div>
+      <div class="reveal">
+        <div class="whale-box">
+          <span class="whale-box-title">物種資料</span>
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem">
+            <tr style="border-bottom:1px solid rgba(10,191,188,0.1)"><td style="color:var(--teal);padding:0.5rem 0;width:80px">學名</td><td style="color:var(--gray);padding:0.5rem 0"><em>Physeter macrocephalus</em></td></tr>
+            <tr style="border-bottom:1px solid rgba(10,191,188,0.1)"><td style="color:var(--teal);padding:0.5rem 0">體長</td><td style="color:var(--gray);padding:0.5rem 0">最大可達 18m（雄性）</td></tr>
+            <tr style="border-bottom:1px solid rgba(10,191,188,0.1)"><td style="color:var(--teal);padding:0.5rem 0">體重</td><td style="color:var(--gray);padding:0.5rem 0">最重可達 57 噸</td></tr>
+            <tr style="border-bottom:1px solid rgba(10,191,188,0.1)"><td style="color:var(--teal);padding:0.5rem 0">潛水深度</td><td style="color:var(--gray);padding:0.5rem 0">超過 1,000m</td></tr>
+            <tr style="border-bottom:1px solid rgba(10,191,188,0.1)"><td style="color:var(--teal);padding:0.5rem 0">叫聲</td><td style="color:var(--gray);padding:0.5rem 0">咔嗒聲可達 230 分貝</td></tr>
+            <tr><td style="color:var(--teal);padding:0.5rem 0">保育狀況</td><td style="color:var(--gray);padding:0.5rem 0">IUCN 易危（VU）</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-full reveal">
+      <img loading="lazy" decoding="async" src="whale-blow.jpg" alt="抹香鯨浮出水面噴氣">
+      <div class="photo-caption" style="color:var(--gray2);margin-top:0.5rem">抹香鯨在水面換氣，可見特徵性的斜向噴氣 · 奄美大島外海</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SNORKELING APPROACH -->
+<section class="section">
+  <span class="section-label reveal" data-audio-section>Snorkeling Approach</span>
+  <div class="section-title reveal">如何與抹香鯨共游</div>
+
+  <div class="feature-row reveal">
+    <div class="feature-img">
+      <img loading="lazy" decoding="async" src="brief-whiteboard.jpg" alt="船上行前說明" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+    </div>
+    <div>
+      <p>浮潛是與抹香鯨共游最溫和的方式——沒有氣泡，沒有馬達聲，只有你的身體靜靜漂浮在水面。當抹香鯨在水面休息時，我們趁機輕輕滑入，在牠旁邊靜止，感受牠的存在。</p>
+      <p>不需要任何潛水技術，只要能夠在水面放鬆漂浮，就有機會與地球上最大的有齒動物面對面。</p>
+      <ul class="checklist" style="margin-top:1.2rem">
+        <li>不主動追趕，等待鯨魚靠近</li>
+        <li>保持水平身體姿勢，輕柔踢水</li>
+        <li>水面觀察期間保持靜止</li>
+        <li>服從領隊指示，分批入水</li>
+        <li>與鯨保持適當距離</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature-row reverse reveal">
+    <div class="feature-img">
+      <img loading="lazy" decoding="async" src="hydrophone.jpg" alt="聽音儀器定位抹香鯨" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+    </div>
+    <div>
+      <div class="section-subtitle">如何找到抹香鯨</div>
+      <p>船長和導覽員使用水下聽音儀（Hydrophone）監聽抹香鯨的咔嗒聲定位。抹香鯨的聲音在水下可以傳遞數十公里，鎖定目標後快速趨近，等待牠浮上水面換氣的時機。</p>
+      <p>每次水面機會約 5–15 分鐘，我們分批入水，盡量減少對鯨魚的干擾，同時讓每個人都有機會接近。</p>
+    </div>
+  </div>
+
+  <div class="photo-grid-2 reveal">
+    <div>
+      <img loading="lazy" decoding="async" src="snorkelers-ready.jpg" alt="抹香鯨浮出水面噴氣" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+      <div class="photo-caption">入水前最後準備</div>
+    </div>
+    <div>
+      <img loading="lazy" decoding="async" src="captain.jpg" alt="船長操舵" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+      <div class="photo-caption">水面等待，靜止，傾聽</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ITINERARY -->
+<div class="section--accent" id="itinerary">
+  <div class="section-inner">
+    <span class="section-label reveal">Trip Plan</span>
+    <div class="section-title reveal">建議行程 · 4 日 3 夜</div>
+
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem">
+      <div style="background:var(--navy3);padding:1.2rem 1.5rem">
+        <div style="font-size:0.6rem;letter-spacing:0.25em;color:var(--teal);margin-bottom:0.5rem">開團日期</div>
+        <div style="font-family:var(--serif);font-size:1.1rem;color:var(--white)">目前未定</div>
+        <div style="font-size:0.72rem;color:var(--gray2);margin-top:0.3rem">請 LINE 詢問最新梯次</div>
+      </div>
+      <div style="background:var(--navy3);padding:1.2rem 1.5rem">
+        <div style="font-size:0.6rem;letter-spacing:0.25em;color:var(--teal);margin-bottom:0.5rem">成團人數</div>
+        <div style="font-family:var(--serif);font-size:1.1rem;color:var(--white)">5 人成團</div>
+        <div style="font-size:0.72rem;color:var(--gray2);margin-top:0.3rem">人數確認後正式成行</div>
+      </div>
+      <div style="background:var(--navy3);padding:1.2rem 1.5rem">
+        <div style="font-size:0.6rem;letter-spacing:0.25em;color:var(--teal);margin-bottom:0.5rem">季節</div>
+        <div style="font-family:var(--serif);font-size:1.1rem;color:var(--white)">4 月 — 10 月</div>
+        <div style="font-size:0.72rem;color:var(--gray2);margin-top:0.3rem">抹香鯨出現頻率最高時期</div>
+      </div>
+    </div>
+
+    <table class="itin-table reveal">
+      <thead>
+        <tr>
+          <th style="width:80px">日期</th>
+          <th>行程內容</th>
+          <th style="width:130px">備註</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="day">Day 1</span></td><td>抵達奄美大島・辦理住宿・裝備確認・行前說明會・晚間自由活動</td><td>建議中午前抵達</td></tr>
+        <tr><td><span class="day">Day 2</span></td><td>出海共游（8:00 – 15:00）・船上午餐</td><td>海況不佳時可改內灣浮潛行程</td></tr>
+        <tr><td><span class="day">Day 3</span></td><td>出海共游（8:00 – 15:00）・船上午餐</td><td>海況不佳時可改內灣浮潛行程</td></tr>
+        <tr><td><span class="day">Day 4</span></td><td>退房・自由探索奄美・依班機時間離島</td><td>午間班機建議</td></tr>
+      </tbody>
+    </table>
+
+    <div class="reveal" style="margin-top:3rem;text-align:center;padding:2rem;border:1px solid var(--border);background:rgba(10,191,188,0.04)">
+      <span style="font-family:var(--serif);font-size:3rem;color:var(--teal);line-height:1;display:block">¥76,000</span>
+      <span style="font-size:0.72rem;letter-spacing:0.12em;color:var(--gray2);margin-top:0.4rem;display:block">/ 人</span>
+    </div>
+
+    <div class="cost-grid reveal" style="margin-top:1.5rem">
+      <div class="cost-box">
+        <span class="cost-box-title">費用包含</span>
+        <ul class="cost-list">
+          <li>中文全程陪同領隊</li>
+          <li>出海船費</li>
+          <li>聽音定位設備使用</li>
+          <li>船上午餐便當</li>
+          <li>水中美照／影片紀錄</li>
+          <li>行前說明資料</li>
+          <li>旅遊保險</li>
+          <li>緊急聯絡支援</li>
+        </ul>
+      </div>
+      <div class="cost-box">
+        <span class="cost-box-title">費用不包含</span>
+        <ul class="cost-list excl">
+          <li>國際／國內機票</li>
+          <li>住宿費用（可推薦）</li>
+          <li>浮潛裝備租借</li>
+          <li>個人飲食（早晚餐）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice reveal">
+      ※ 費用請洽詢，依人數及梯次有所不同。<br>
+      ※ 本活動為海洋體驗活動，非旅行業法上之旅行業務。住宿及交通為建議項目，需由旅客自行預訂及付款。<br>
+      ※ 取消政策：出發 45 日前可取消，45 日內恕不退費但可轉讓名額。因天氣取消將扣除行政費用後退款。
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DESTINATION -->
+<section class="section">
+  <span class="section-label reveal">Destination</span>
+  <div class="section-title reveal">奄美大島<br>AMAMI OSHIMA · KAGOSHIMA · JAPAN</div>
+
+  <div class="photo-full reveal">
+    <img loading="lazy" decoding="async" src="harbor-morning.jpg" alt="奄美大島港口清晨">
+    <div class="photo-caption" style="margin-top:0.5rem">出海前的奄美大島港口，清晨的霧氣</div>
+  </div>
+
+  <div class="dest-stats reveal">
+    <div class="dest-stat">
+      <span class="dest-stat-n">712<span class="dest-stat-u">km²</span></span>
+      <span class="dest-stat-l">島嶼面積</span>
+    </div>
+    <div class="dest-stat">
+      <span class="dest-stat-n">UNESCO</span>
+      <span class="dest-stat-l">世界自然遺產 2021</span>
+    </div>
+    <div class="dest-stat">
+      <span class="dest-stat-n">4–10<span class="dest-stat-u">月</span></span>
+      <span class="dest-stat-l">最佳抹香鯨季節</span>
+    </div>
+  </div>
+
+  <div class="story-grid reveal" style="margin-top:3rem">
+    <div>
+      <p>奄美大島是鹿兒島縣的離島，位於沖繩與九州之間的亞熱帶海域。2021年列入 UNESCO 世界自然遺產，以其豐富的生態系和未開發的自然環境著稱。</p>
+      <p>島上可見奄美兔、山原水雞等特有種，海中則有豐富的珊瑚礁生態。而每年 4 月至 10 月，島嶼近海的深水海溝吸引抹香鯨群前來——這是全球少數可以進行抹香鯨浮潛共游的地點之一。</p>
+    </div>
+    <div>
+      <div class="island-card">
+        <div class="island-card-icon">✈</div>
+        <div>
+          <div class="section-subtitle" style="font-size:0.9rem">交通方式</div>
+          <p style="font-size:0.82rem">那霸 → 奄美大島（JAL/JAC 航班）或直飛鹿兒島轉機。總飛行時間約 4–5 小時。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ISLAND LIFE -->
+<div class="section--dark">
+  <div class="section-inner">
+    <span class="section-label reveal">Island Life</span>
+    <div class="section-title reveal">在島上的時光</div>
+
+    <p class="reveal" style="max-width:600px">奄美的步調跟你認識的日本不同。沒有大型觀光設施，有的是無盡的大海，以及夜晚聚在居酒屋裡，喝著黑糖燒酎，回味今天在水中看到的一切。</p>
+
+    <div class="island-grid reveal">
+      <img loading="lazy" decoding="async" src="chicken-rice.jpg" alt="奄美雞飯">
+      <img loading="lazy" decoding="async" src="restaurant-table.jpg" alt="奄美料理">
+      <img loading="lazy" decoding="async" src="amami-airport.jpg" alt="奄美機場出發">
+    </div>
+
+    <div class="photo-grid-2 reveal" style="margin-top:0.6rem">
+      <div>
+        <img loading="lazy" decoding="async" src="restaurant-exterior.jpg" alt="鳥しん居酒屋外觀" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+        <div class="photo-caption">鳥しん — 奄美名物百年雞飯老店</div>
+      </div>
+      <div>
+        <img loading="lazy" decoding="async" src="restaurant-food.jpg" alt="居酒屋料理" style="width:100%;aspect-ratio:4/3;object-fit:cover">
+        <div class="photo-caption">鳥しんの料理——道地奄美風味</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem" class="reveal">
+      <div class="island-card">
+        <div class="island-card-icon">🍚</div>
+        <div>
+          <div class="section-subtitle">奄美必吃</div>
+          <p style="font-size:0.85rem">雞飯（鶏飯）是奄美的代表性料理，用雞湯澆在白飯上，配上各式配料。黑糖燒酎是當地特產，在居酒屋點一杯配著海鮮，是每天結束後最好的句點。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ELIGIBILITY -->
+<section class="section">
+  <span class="section-label reveal">Eligibility</span>
+  <div class="section-title reveal">我可以參加嗎？</div>
+
+  <div class="elig-box reveal" style="max-width:500px">
+    <span class="elig-title">參加條件</span>
+    <ul class="checklist">
+      <li>OW 以上潛水證照，或自潛初階證照即可</li>
+      <li>這是浮潛行程，不需要下潛技術</li>
+      <li>能在水面放鬆漂浮即可參加</li>
+    </ul>
+    <p style="font-size:0.78rem;color:var(--gray2);margin-top:1rem">對浮潛沒有把握？聯絡我們，出發前可以安排基礎練習。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY BV -->
+<div class="section--accent">
+  <div class="section-inner">
+    <span class="section-label reveal">Why BV.trip</span>
+    <div class="section-title reveal">為什麼選擇 BV.trip</div>
+    <div class="photo-full reveal" style="margin-bottom:2rem">
+      <video autoplay muted loop playsinline style="width:100%;max-height:400px;object-fit:cover;display:block" poster="harbor-morning.jpg">
+        <source src="amami-sea.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem" class="reveal">
+      <div style="border:1px solid var(--border);padding:1.5rem">
+        <div style="font-size:0.65rem;letter-spacing:0.15em;color:var(--teal);margin-bottom:0.8rem">中文全程陪同</div>
+        <p style="font-size:0.84rem">全日文環境裡，中文帶領讓你不錯過任何安全說明和細節。與船長及導覽員溝通由我們全程處理。</p>
+      </div>
+      <div style="border:1px solid var(--border);padding:1.5rem">
+        <div style="font-size:0.65rem;letter-spacing:0.15em;color:var(--teal);margin-bottom:0.8rem">水下影像記錄</div>
+        <p style="font-size:0.84rem">單眼相機 + GoPro，把那個震撼的瞬間永遠留下。那是一生只有一次的畫面，我們不讓它消失在記憶裡。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BONUS: 黑兔夜間觀察 -->
+<div class="section--dark">
+  <div class="section-inner">
+    <span class="section-label reveal">Bonus Activity · 贈送行程</span>
+    <div class="section-title reveal">奄美黑兔<br>夜間觀察</div>
+
+    <div class="story-grid">
+      <div class="reveal">
+        <p>奄美大島是奄美黑兔（Pentalagus furnessi）的全球唯一棲地。這種夜行性兔子因為長年與外界隔絕，在奄美的森林裡自成一個孤島上的世界，目前列為日本天然紀念物及 IUCN 瀕危物種。</p>
+        <p>行程中一天晚上，洗個澡、吃頓晚飯之後，我們會帶你進入山間小路，用手電筒尋找黑兔的身影。牠們不怕人，靜靜地在路邊啃草，有時就停在你腳邊一公尺的地方。※ 如天氣不允許有可能取消。</p>
+        <p>這是贈送給所有 BV.trip 奄美參加者的行程，不需要額外費用。</p>
+      </div>
+      <div class="reveal">
+        <!-- 影片 -->
+        <video autoplay muted loop playsinline style="width:100%;max-width:360px;aspect-ratio:9/16;object-fit:cover;display:block;margin:0 auto">
+          <source src="rabbit_video.mp4" type="video/mp4">
+        </video>
+        <div class="photo-caption" style="margin-top:0.4rem">奄美大島 · 奄美黑兔夜間觀察 / Blue Vista Dive</div>
+      </div>
+    </div>
+
+    <div class="whale-box reveal" style="margin-top:2rem">
+      <span class="whale-box-title">奄美黑兔 · Pentalagus furnessi</span>
+      <table style="width:100%;border-collapse:collapse;font-size:0.84rem">
+        <tr style="border-bottom:1px solid rgba(10,191,188,0.1)"><td style="color:var(--teal);padding:0.5rem 0;width:100px">棲息地</td><td style="color:var(--gray);padding:0.5rem 0">奄美大島、德之島（全球唯二）</td></tr>
+        <tr style="border-bottom:1px solid rgba(10,191,188,0.1)"><td style="color:var(--teal);padding:0.5rem 0">活動時間</td><td style="color:var(--gray);padding:0.5rem 0">夜行性，日落後活動</td></tr>
+        <tr style="border-bottom:1px solid rgba(10,191,188,0.1)"><td style="color:var(--teal);padding:0.5rem 0">保育狀況</td><td style="color:var(--gray);padding:0.5rem 0">IUCN 瀕危（EN）· 日本天然紀念物</td></tr>
+        <tr><td style="color:var(--teal);padding:0.5rem 0">費用</td><td style="color:var(--gray);padding:0.5rem 0">贈送，BV.trip 奄美參加者全員免費</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- INSTAGRAM -->
+<section class="section">
+  <span class="section-label reveal">Instagram</span>
+  <div class="section-title reveal">現場直擊</div>
+  <p class="reveal" style="margin-bottom:2rem">這是我們帶隊時拍下的真實畫面，不是示意圖。</p>
+  <div class="reveal" style="display:flex;justify-content:center">
+    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYcK2d7Pl_K/" data-instgrm-version="14"
+      style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;min-width:326px;padding:0;width:99.375%;width:-webkit-calc(100% - 2px);width:calc(100% - 2px)">
+    </blockquote>
+    <script async src="//www.instagram.com/embed.js"></script>
+  </div>
+  <p class="reveal" style="text-align:center;margin-top:1.5rem">
+    <a href="https://www.instagram.com/bluevista_dive/" target="_blank" style="font-size:0.8rem;letter-spacing:0.12em;color:var(--teal)">@bluevista_dive ↗</a>
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section">
+  <span class="section-label reveal">FAQ</span>
+  <div class="section-title reveal">常見問題</div>
+
+  <div class="faq reveal">
+    <div class="faq-item">
+      <button class="faq-q"><span>出海一定能看到抹香鯨嗎？</span><span class="faq-icon">+</span></button>
+      <div class="faq-a">抹香鯨是野生動物，無法百分之百保證。但奄美大島夏季的出現率在業界屬較高水準，搭配聽音設備定位，我們會在最有把握的情況下帶隊入水。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span>不會潛水可以參加嗎？</span><span class="faq-icon">+</span></button>
+      <div class="faq-a">可以。這是浮潛行程，只要能在水面漂浮即可參加。不需要下潛，不需要屏氣。OW 以上潛水證照或自潛初階證照均可，對浮潛沒有把握的朋友可以提前聯絡我們安排練習。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span>與抹香鯨共游安全嗎？</span><span class="faq-icon">+</span></button>
+      <div class="faq-a">抹香鯨對人類通常表現溫和，只要遵守水中行為規範（不主動追趕、保持距離、輕柔動作）風險非常低。我們的領隊全程在水中陪同，確保所有人在安全位置。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span>海況不好怎麼辦？</span><span class="faq-icon">+</span></button>
+      <div class="faq-a">若外海海況不佳無法出海，當天將改為內灣浮潛行程，探索奄美的珊瑚礁生態。奄美的內灣水質清澈，同樣是精彩的浮潛體驗。</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q"><span>BV.trip 和主網站的行程有什麼不同？</span><span class="faq-icon">+</span></button>
+      <div class="faq-a">主網站是沖繩本島出發的一日行程。BV.trip 是跨島過夜遠征，最少 4 天，費用以潛水服務為主，住宿建議但需自行預訂及付款。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-title">有興趣<br>先來問問</div>
+  <p class="cta-sub">沒有制式行程表，每次出團都會根據成員狀況調整——所以先聊聊比較重要。</p>
+  <div class="cta-btns">
+    <a href="https://lin.ee/ldiPHZ9" class="btn-p">LINE 詢問 ↗</a>
+    <a href="https://bvtrip.bluevistadive.com/" class="btn-o">回到 BV.trip</a>
+  </div>
+  <p class="cta-note">本活動為潛水活動，非旅行業法上之旅行業務。住宿及交通為建議項目，需由旅客自行付款。</p>
+</div>
+
+<footer>
+  <div class="footer-brand">BV.trip</div>
+  <div class="footer-copy">© Blue Vista Dive · bvtrip.bluevistadive.com</div>
+</footer>
+
+<script>
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 50); }, {passive:true});
+
+var io = new IntersectionObserver(function(ee){ ee.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); }); }, {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click', function(){
+    var a = q.nextElementSibling, ic = q.querySelector('.faq-icon');
+    var open = a.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(function(x){ x.classList.remove('open'); });
+    document.querySelectorAll('.faq-icon').forEach(function(x){ x.textContent = '+'; });
+    if(!open){ a.classList.add('open'); ic.textContent = '−'; }
+  });
+});
+</script>
+
+<!-- 抹香鯨咔嗒聲 背景音 -->
+<div id="bv-audio-hint" style="
+  position:fixed; bottom:1.5rem; left:1.5rem; z-index:200;
+  display:none; align-items:center; gap:0.6rem;
+  background:rgba(10,22,40,0.88); backdrop-filter:blur(8px);
+  border:1px solid rgba(10,191,188,0.25);
+  padding:0.55rem 0.9rem; font-size:0.68rem;
+  color:rgba(244,248,250,0.7); letter-spacing:0.06em;
+  cursor:pointer; transition:opacity 0.4s;
+" onclick="toggleWhaleAudio()">
+  <span id="bv-audio-dot" style="width:6px;height:6px;border-radius:50%;background:rgba(10,191,188,0.5);flex-shrink:0;animation:bvPulse2 2s ease-in-out infinite"></span>
+  <span id="bv-audio-label">抹香鯨咔嗒聲</span>
+  <span style="color:rgba(244,248,250,0.35);margin-left:0.3rem" id="bv-audio-action">點擊靜音</span>
+</div>
+<style>
+@keyframes bvPulse2 { 0%,100%{opacity:0.4;transform:scale(1)} 50%{opacity:1;transform:scale(1.3)} }
+</style>
+<script>
+(function(){
+  var audioCtx=null, clickTimer=null, audioOn=false, audioStarted=false;
+  var hint=document.getElementById('bv-audio-hint');
+  var dot=document.getElementById('bv-audio-dot');
+  var action=document.getElementById('bv-audio-action');
+  var targetSection=document.querySelector('.section.section--snorkel') || document.querySelector('[data-audio-trigger]');
+
+  function initAudio(){
+    if(audioCtx) return;
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  }
+
+  function makeClick(){
+    if(!audioCtx||!audioOn) return;
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    var vol=0.18;
+    var freq=800+Math.random()*400;
+    var buf=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*0.03),audioCtx.sampleRate);
+    var data=buf.getChannelData(0);
+    for(var j=0;j<data.length;j++){
+      data[j]=(Math.random()*2-1)*Math.exp(-j/(data.length*0.07));
+    }
+    var src=audioCtx.createBufferSource();
+    var g=audioCtx.createGain();
+    src.buffer=buf;
+    src.connect(g);
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.03);
+    g.connect(audioCtx.destination);
+    src.start();
+    src.stop(audioCtx.currentTime+0.04);
+  }
+
+  function scheduleNext(){
+    if(!audioOn) return;
+    makeClick();
+    var delay=500+Math.random()*900;
+    clickTimer=setTimeout(scheduleNext,delay);
+  }
+
+  function startAudio(){
+    initAudio();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    audioOn=true;
+    scheduleNext();
+    hint.style.display='flex';
+    dot.style.background='rgba(10,191,188,0.9)';
+    action.textContent='點擊靜音';
+  }
+
+  function stopAudio(){
+    audioOn=false;
+    clearTimeout(clickTimer);
+    dot.style.background='rgba(10,191,188,0.3)';
+    dot.style.animation='none';
+    action.textContent='點擊播放';
+  }
+
+  window.toggleWhaleAudio=function(){
+    if(audioOn){ stopAudio(); } else { startAudio(); }
+  };
+
+  // Intersection Observer - trigger when snorkeling section enters view
+  var triggerByAttr=document.querySelector('[data-audio-section]');
+  var triggerEl=null;
+  sections.forEach(function(s){
+    if(s.querySelector && s.querySelector('.section-label') &&
+       s.querySelector('.section-label').textContent.indexOf('Snorkeling')!==-1){
+      triggerEl=s;
+    }
+  });
+  if(!triggerEl){
+    var labels=document.querySelectorAll('.section-label');
+    labels.forEach(function(l){
+      if(l.textContent.indexOf('Snorkeling')!==-1 || l.textContent.indexOf('snorkeling')!==-1){
+        triggerEl=l.closest('.section')||l.parentElement;
+      }
+    });
+  }
+
+  if(triggerEl){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting && !audioStarted){
+          audioStarted=true;
+          startAudio();
+          io.disconnect();
+        }
+      });
+    },{threshold:0.25});
+    io.observe(triggerEl);
+  }
+
+  // Hide hint when scrolled away from that area
+  window.addEventListener('scroll',function(){
+    if(!hint.style.display||hint.style.display==='none') return;
+  },{passive:true});
+})();
+</script>
+
+</body>
+</html>

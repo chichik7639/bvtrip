@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>南大東島 斷崖與白洞遠征 — BV.trip</title>
+<meta name="description" content="沖繩本島以東約 360 公里的隆起環礁島。能見度 25–40 米的大東藍、鐘乳石海蝕洞 White Hole、外海岩壁迴游魚群。BV.trip 南大東島 3 日 2 夜／4 日 3 夜潛水遠征。"/>
+<meta property="og:title" content="南大東島 斷崖與白洞遠征 — BV.trip"/>
+<meta property="og:description" content="能見度 25–40 米的大東藍，100% 船潛的太平洋孤島。"/>
+<meta property="og:image" content="img/og.jpg"/>
+<style>
+/* ── RESET & BASE ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans','PingFang TC','Noto Sans TC',sans-serif;
+  background:#fff;color:#1a1a1a;
+  max-width:820px;margin:0 auto;padding:0 1.5rem 4rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ── BRAND TOKEN ── */
+:root{
+  --bv:#0ABFBC;--bv-dim:#089997;
+  --ink:#0A1628;--ink2:#1e2d42;
+  --smoke:#f6f7f8;--mist:#eef0f2;--line:#e2e4e7;
+  --sub:#7a8393;--white:#fff;
+  --ok:#3FAF7A;--warn:#D9A441;
+}
+
+/* ── TOP BAR ── */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;font-size:11px;letter-spacing:.14em}
+.topbar a{text-decoration:none;color:var(--sub)}
+.topbar .brand{color:var(--ink);font-weight:500}
+.topbar .brand span{color:var(--bv)}
+
+/* ── HERO ── */
+.hero{position:relative;width:calc(100% + 3rem);margin-left:-1.5rem;height:100svh;min-height:560px;max-height:780px;overflow:hidden;background:var(--ink)}
+.hero video,.hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,22,40,.3) 0%,rgba(10,22,40,.75) 100%)}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem 2.5rem}
+.hero-badge{display:inline-block;width:fit-content;font-size:10px;letter-spacing:.18em;color:var(--bv);border:1px solid var(--bv);padding:4px 10px;border-radius:2px;margin-bottom:1.5rem}
+.hero-hook{font-size:15px;font-weight:300;color:rgba(255,255,255,.7);line-height:2;letter-spacing:.06em;margin-bottom:2rem;max-width:460px}
+.hero-hook em{color:#fff;font-style:normal;font-weight:400}
+.hero-title{font-size:clamp(28px,5vw,42px);font-weight:300;color:#fff;letter-spacing:.04em;line-height:1.25;margin-bottom:.5rem}
+.hero-title strong{font-weight:600;color:var(--bv)}
+.hero-sub{font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:2.5rem}
+.hero-stats{display:flex;gap:2rem;margin-bottom:2rem;flex-wrap:wrap}
+.stat-num{font-size:22px;font-weight:300;color:#fff;letter-spacing:.04em}
+.stat-unit{font-size:11px;color:var(--bv);margin-left:2px}
+.stat-lbl{font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-top:3px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn-bv{display:inline-block;background:var(--bv);color:#fff;border:none;border-radius:3px;padding:11px 26px;font-size:12px;letter-spacing:.08em;font-weight:500;cursor:pointer;text-decoration:none}
+.btn-bv:hover{background:var(--bv-dim)}
+.btn-ghost{display:inline-block;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:3px;padding:11px 26px;font-size:12px;letter-spacing:.08em;text-decoration:none}
+
+/* ── SECTION ── */
+.sec{padding:4.5rem 0 0}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--bv);margin-bottom:.9rem;text-transform:uppercase}
+.sec-title{font-size:24px;font-weight:300;letter-spacing:.06em;color:var(--ink);line-height:1.5;margin-bottom:1.5rem}
+.sec-title strong{font-weight:500}
+.lead{font-size:14px;font-weight:300;line-height:2.1;letter-spacing:.04em;color:#333}
+.lead + .lead{margin-top:1rem}
+.lead b{font-weight:500;color:var(--ink)}
+.note{font-size:11px;color:var(--sub);letter-spacing:.04em;line-height:1.9;margin-top:1rem}
+
+/* ── INTRO ── */
+.intro{border-left:2px solid var(--bv);padding-left:1.5rem}
+
+/* ── MEDIA PLACEHOLDER ── */
+.ph{position:relative;background:var(--ink2);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+.ph::after{content:attr(data-file);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.35)}
+.r45{aspect-ratio:4/5}.r169{aspect-ratio:16/9}.r32{aspect-ratio:3/2}
+
+/* ── SPOTS ── */
+.spots{display:grid;gap:2.5rem;margin-top:2rem}
+.spot{display:grid;grid-template-columns:1fr 1.15fr;gap:1.75rem;align-items:start}
+.spot:nth-child(even) .ph{order:2}
+.spot-tag{font-size:10px;letter-spacing:.16em;color:var(--sub);margin-bottom:.5rem}
+.spot-name{font-size:19px;font-weight:400;letter-spacing:.05em;color:var(--ink);margin-bottom:.9rem}
+.spot-name small{font-size:12px;color:var(--bv);margin-left:.5rem;font-weight:400}
+.spot p{font-size:13px;font-weight:300;line-height:2;color:#444}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem}
+.chip{font-size:11px;letter-spacing:.04em;color:var(--ink2);border:1px solid var(--line);padding:4px 10px;border-radius:2px}
+.chip.hl{border-color:var(--bv);color:var(--bv-dim)}
+
+/* ── STYLE STRIP (dark) ── */
+.dark{background:var(--ink);color:#fff;width:calc(100% + 3rem);margin-left:-1.5rem;padding:3.5rem 2.5rem;margin-top:4.5rem}
+.dark .eyebrow{color:var(--bv)}
+.dark .sec-title{color:#fff}
+.dark .lead{color:rgba(255,255,255,.72)}
+.dark .lead b{color:#fff}
+.dark-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);padding:1.5rem 0;margin:2rem 0}
+.dark-stats .stat-num{font-size:24px}
+.style-list{list-style:none;display:grid;gap:.9rem;margin-top:1.5rem}
+.style-list li{font-size:13px;font-weight:300;line-height:1.9;color:rgba(255,255,255,.75);padding-left:1.2rem;position:relative}
+.style-list li::before{content:"";position:absolute;left:0;top:.8em;width:6px;height:1px;background:var(--bv)}
+
+/* ── REELS ── */
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1.5rem}
+.reels .ph{aspect-ratio:9/16}
+.reels iframe{width:100%;height:100%;border:0}
+
+/* ── ISLAND ── */
+.island-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:2rem}
+.island-cap{font-size:11px;letter-spacing:.06em;color:var(--sub);margin-top:.6rem;line-height:1.7}
+.island-cap b{display:block;color:var(--ink);font-weight:500;font-size:12px}
+
+/* ── FLIGHT ── */
+.flight{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.75rem}
+.flight > div{background:#fff;padding:1.4rem 1.25rem}
+.fl-dir{font-size:10px;letter-spacing:.16em;color:var(--sub);margin-bottom:.8rem}
+.fl-no{font-size:11px;color:var(--bv-dim);letter-spacing:.1em;margin-bottom:.3rem}
+.fl-time{font-size:22px;font-weight:300;color:var(--ink);letter-spacing:.04em}
+.fl-time span{font-size:13px;color:var(--sub);margin:0 .4rem}
+.fl-memo{font-size:11px;color:var(--sub);margin-top:.6rem;line-height:1.8}
+
+/* ── STAY ── */
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.75rem}
+.room-name{font-size:15px;font-weight:400;color:var(--ink);margin:1rem 0 .3rem;letter-spacing:.04em}
+.room-cap{font-size:11px;color:var(--bv-dim);letter-spacing:.08em;margin-bottom:.7rem}
+.room p{font-size:12px;font-weight:300;line-height:1.95;color:#555}
+.stay-extra{background:var(--smoke);padding:1.4rem 1.5rem;margin-top:1.75rem}
+.stay-extra p{font-size:13px;font-weight:300;line-height:2;color:#444}
+
+/* ── CHECK ── */
+.check{border:1px solid var(--line);margin-top:1.75rem}
+.check-group{padding:1.25rem 1.5rem}
+.check-group + .check-group{border-top:1px solid var(--line)}
+.check-hd{font-size:10px;letter-spacing:.18em;color:var(--sub);margin-bottom:.9rem}
+.check-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;background:none;border:none;border-bottom:1px dashed var(--mist);padding:.75rem 0;font:inherit;font-size:13px;color:var(--ink);text-align:left;cursor:pointer;letter-spacing:.03em}
+.check-item:last-child{border-bottom:none}
+.mark{flex:none;font-size:11px;letter-spacing:.08em;padding:3px 10px;border-radius:2px;border:1px solid var(--line);color:var(--sub);min-width:64px;text-align:center}
+.check-item[data-s="ok"] .mark{border-color:var(--ok);color:var(--ok)}
+.check-item[data-s="ng"] .mark{border-color:var(--warn);color:var(--warn)}
+.check-result{background:var(--ink);color:rgba(255,255,255,.8);font-size:13px;line-height:1.9;padding:1.1rem 1.5rem;letter-spacing:.04em}
+.check-result b{color:var(--bv);font-weight:500}
+
+/* ── ITINERARY ── */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-top:1.75rem}
+.tab{background:none;border:none;font:inherit;font-size:13px;letter-spacing:.08em;color:var(--sub);padding:.8rem 1.25rem;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--bv)}
+.plan{display:none}.plan.on{display:block}
+.day{display:grid;grid-template-columns:72px 1fr;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--mist)}
+.day-no{font-size:10px;letter-spacing:.16em;color:var(--sub)}
+.day-no b{display:block;font-size:24px;font-weight:300;color:var(--ink);letter-spacing:0;margin-top:2px}
+.day-ttl{font-size:14px;color:var(--ink);margin-bottom:.5rem;letter-spacing:.04em}
+.day-ttl em{font-style:normal;font-size:11px;color:var(--bv-dim);margin-left:.5rem;letter-spacing:.08em}
+.day ul{list-style:none}
+.day li{font-size:13px;font-weight:300;line-height:1.95;color:#555;padding-left:1rem;position:relative}
+.day li::before{content:"・";position:absolute;left:0;color:var(--sub)}
+
+/* ── PRICE ── */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:1.75rem}
+.price > div{background:#fff;padding:1.5rem}
+.pr-lbl{font-size:10px;letter-spacing:.16em;color:var(--sub);margin-bottom:.6rem}
+.pr-num{font-size:26px;font-weight:300;color:var(--ink);letter-spacing:.02em}
+.pr-num small{font-size:11px;color:var(--sub);margin-left:4px}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.incl h4{font-size:11px;letter-spacing:.14em;font-weight:500;color:var(--ink);margin-bottom:.6rem}
+.incl ul{list-style:none}
+.incl li{font-size:12px;font-weight:300;line-height:2;color:#555}
+
+/* ── FAQ ── */
+.faq{margin-top:1.5rem;border-top:1px solid var(--line)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;background:none;border:none;border-bottom:1px solid var(--line);padding:1.1rem 0;font:inherit;font-size:13px;color:var(--ink);text-align:left;cursor:pointer;letter-spacing:.03em}
+.faq-arrow{color:var(--bv);font-size:11px;transition:transform .2s}
+.faq-a{display:none;font-size:13px;font-weight:300;line-height:2;color:#555;padding:1rem 0 1.25rem;border-bottom:1px solid var(--line)}
+.faq-q[aria-expanded="true"] .faq-arrow{transform:rotate(180deg)}
+.faq-q[aria-expanded="true"] + .faq-a{display:block}
+
+/* ── FORM ── */
+.form{background:var(--smoke);padding:2rem 1.75rem;margin-top:1.75rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem}
+.form-lbl{display:block;font-size:10px;letter-spacing:.14em;color:var(--sub);margin-bottom:.4rem}
+.form-input{width:100%;font:inherit;font-size:13px;padding:.7rem .8rem;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}
+.form-input:focus{outline:none;border-color:var(--bv)}
+.btn-submit{margin-top:1.5rem;width:100%;background:var(--ink);color:#fff;border:none;border-radius:3px;padding:14px;font:inherit;font-size:13px;letter-spacing:.12em;cursor:pointer}
+.btn-submit:hover{background:var(--ink2)}
+.form-memo{font-size:11px;color:var(--sub);margin-top:.9rem;line-height:1.8}
+
+/* ── FOOTER ── */
+.foot{text-align:center;padding:3rem 0 1rem;border-top:1px solid var(--line);margin-top:4.5rem}
+.foot p{font-size:10px;color:#aaa;letter-spacing:.08em;line-height:1.9}
+
+/* ── MOBILE ── */
+@media (max-width:640px){
+  .hero-content{padding:2.5rem 1.5rem}
+  .hero-stats{gap:1.4rem}
+  .dark{padding:3rem 1.5rem}
+  .spot{grid-template-columns:1fr}
+  .spot:nth-child(even) .ph{order:0}
+  .reels{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .reels .ph{scroll-snap-align:start}
+  .island-grid{grid-template-columns:1fr 1fr}
+  .island-grid > div:last-child{grid-column:1/-1}
+  .flight,.rooms,.price,.incl,.form-grid{grid-template-columns:1fr}
+  .dark-stats .stat-num{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a class="brand" href="../">BV<span>.trip</span></a>
+  <a href="#join">報名詢問 ↓</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <!-- 背景影片：請放入 hero_bg.mp4（建議 1280×720、2MB 內、無聲）。沒有影片時會顯示 img/hero.jpg -->
+  <img class="hero-img" src="img/hero.jpg" alt="" onerror="this.remove()"/>
+  <video autoplay muted loop playsinline preload="metadata" poster="img/hero.jpg">
+    <source src="hero_bg.mp4" type="video/mp4"/>
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-badge">BV.trip ・ 南大東島遠征</span>
+    <p class="hero-hook">
+      沒有沙灘，沒有淺灘緩衝。<br/>
+      船一離港，腳下就是<em>太平洋的深海</em>。<br/>
+      白色的洞，藍得透明的牆。
+    </p>
+    <h1 class="hero-title">南大東島<br/><strong>斷崖與白洞</strong>遠征</h1>
+    <p class="hero-sub">MINAMI-DAITO ISLAND ・ 3D2N ／ 4D3N DIVE EXPEDITION</p>
+    <div class="hero-stats">
+      <div><div class="stat-num">360<span class="stat-unit">km</span></div><div class="stat-lbl">沖繩本島以東</div></div>
+      <div><div class="stat-num">25–40<span class="stat-unit">m</span></div><div class="stat-lbl">大東藍能見度</div></div>
+      <div><div class="stat-num">100<span class="stat-unit">%</span></div><div class="stat-lbl">船潛</div></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn-bv" href="#join">詢問行程 ↗</a>
+      <a class="btn-ghost" href="#check">我適合參加嗎</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══ INTRO ══ -->
+<section class="sec">
+  <p class="eyebrow">About this trip</p>
+  <h2 class="sec-title">一座直接<strong>立在深海裡</strong>的島</h2>
+  <div class="intro">
+    <p class="lead">南大東島位在沖繩本島東方約 360 公里，是一座由珊瑚礁隆起形成的環礁島。島的四周被陡峭的岩壁包圍，沒有淺灘做緩衝，海岸線一出去就是太平洋的深處。</p>
+    <p class="lead">正因為這樣，這裡的海有一種被稱為<b>「大東藍」</b>的透明度，能見度常在 25 到 40 米之間；水下則藏著日本數一數二的鐘乳石海蝕洞，以及沿著岩壁巡游的大型魚群。</p>
+  </div>
+</section>
+
+<!-- ══ SPOTS ══ -->
+<section class="sec" id="spots">
+  <p class="eyebrow">Dive sites</p>
+  <h2 class="sec-title">兩種風景，<strong>一洞一壁</strong></h2>
+
+  <div class="spots">
+    <article class="spot">
+      <div class="ph r45" data-file="img/white_hole.jpg">
+        <img src="img/white_hole.jpg" alt="南大東島 White Hole 鐘乳石海蝕洞" loading="lazy" decoding="async" onerror="this.remove()"/>
+      </div>
+      <div>
+        <p class="spot-tag">SIGNATURE ・ 地形</p>
+        <h3 class="spot-name">White Hole<small>白洞</small></h3>
+        <p>南大東島的第一招牌潛點。大型的水下鐘乳石洞穴，洞內的碳酸鈣岩壁白得像雪。光從洞口落進來的那一刻，是很多人來這座島的理由。</p>
+        <div class="chips">
+          <span class="chip">鐘乳石洞穴</span><span class="chip">光線</span><span class="chip">地形攝影</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="spot">
+      <div class="ph r45" data-file="img/wall_school.jpg">
+        <img src="img/wall_school.jpg" alt="南大東島外海岩壁與魚群" loading="lazy" decoding="async" onerror="this.remove()"/>
+      </div>
+      <div>
+        <p class="spot-tag">OPEN OCEAN ・ 大物</p>
+        <h3 class="spot-name">塩谷の鼻 ／ ヤギの鼻<small>外海岩壁</small></h3>
+        <p>面向太平洋外海的筆直岩壁，水流較活躍。常有成群的烏尾鮗、正沖鰺（白舌瓜仔、甘仔魚）形成魚群風暴，犬齒金槍魚在外側巡游。運氣好時會遇到灰三齒鯊、雙髻鯊，甚至鯨鯊。</p>
+        <div class="chips">
+          <span class="chip">烏尾鮗</span><span class="chip">正沖鰺風暴</span><span class="chip">犬齒金槍魚</span>
+          <span class="chip">灰三齒鯊</span><span class="chip">雙髻鯊</span>
+          <span class="chip hl">鯨鯊 ・ 2026 年共出現 6 次</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══ DIVE STYLE (dark) ══ -->
+<section class="dark">
+  <p class="eyebrow">Dive style</p>
+  <h2 class="sec-title">這裡的潛水，<br/>是從船上直接落進深藍</h2>
+  <p class="lead">全島沒有可以岸潛的天然沙灘，也沒有大型渡輪港口，<b>所有潛水都是從小漁港出發的船潛</b>。外海偶爾有強勁的洋流，潛導會依當天狀況選擇下潛與巡航方式。</p>
+  <div class="dark-stats">
+    <div><div class="stat-num">0<span class="stat-unit">處</span></div><div class="stat-lbl">岸潛點</div></div>
+    <div><div class="stat-num">AOW</div><div class="stat-lbl">參加門檻</div></div>
+    <div><div class="stat-num">100<span class="stat-unit">支+</span></div><div class="stat-lbl">累計潛水</div></div>
+  </div>
+  <ul class="style-list">
+    <li>負浮力入水，入水後直接下潛，不在水面集合</li>
+    <li>貼著岩壁巡航，或順著水流放流</li>
+    <li>需要穩定的中性浮力，以及能順利完成的耳壓平衡</li>
+  </ul>
+</section>
+
+<!-- ══ REELS ══ -->
+<section class="sec">
+  <p class="eyebrow">Real footage</p>
+  <h2 class="sec-title">現場影片・<strong>真實紀錄</strong></h2>
+  <!-- 放入 IG Reel：把 data-file 那層換成 <iframe src="https://www.instagram.com/reel/XXXX/embed" loading="lazy" allowfullscreen></iframe> -->
+  <div class="reels">
+    <div class="ph" data-file="IG Reel 1"></div>
+    <div class="ph" data-file="IG Reel 2"></div>
+    <div class="ph" data-file="IG Reel 3"></div>
+  </div>
+</section>
+
+<!-- ══ ISLAND ══ -->
+<section class="sec">
+  <p class="eyebrow">The island</p>
+  <h2 class="sec-title">被稱為<strong>孤島</strong>的南大東島</h2>
+  <p class="lead">四面直接面對太平洋深海，沒有天然沙灘，也沒有大型渡輪港口，只有小漁船停靠的漁港，也因此保留了很原始的地貌與乾淨的海。潛水之外，島上還有日本規模最大的鐘乳石洞「星野洞」、未經修飾的バリバリ岩，以及八丈島移民與沖繩文化交融出來的在地味道。</p>
+  <div class="island-grid">
+    <div>
+      <div class="ph r45" data-file="img/hoshino_cave.jpg"><img src="img/hoshino_cave.jpg" alt="星野洞" loading="lazy" decoding="async" onerror="this.remove()"/></div>
+      <p class="island-cap"><b>星野洞</b>日本最大規模的鐘乳石洞</p>
+    </div>
+    <div>
+      <div class="ph r45" data-file="img/baribari_rock.jpg"><img src="img/baribari_rock.jpg" alt="バリバリ岩" loading="lazy" decoding="async" onerror="this.remove()"/></div>
+      <p class="island-cap"><b>バリバリ岩</b>極度原始的岩石地貌</p>
+    </div>
+    <div>
+      <div class="ph r45" data-file="img/daito_sushi.jpg"><img src="img/daito_sushi.jpg" alt="大東壽司" loading="lazy" decoding="async" onerror="this.remove()"/></div>
+      <p class="island-cap"><b>大東壽司・大東拉麵</b>八丈島與沖繩交融的島味</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACCESS ══ -->
+<section class="sec">
+  <p class="eyebrow">Access</p>
+  <h2 class="sec-title">那霸出發，<strong>約一小時</strong></h2>
+  <p class="lead">唯一飛往南大東島的是日本航空集團旗下的 RAC（琉球空中通勤），由那霸機場（OKA）直飛南大東機場（MMD），搭乘小型螺旋槳客機，單程約 60 至 70 分鐘。</p>
+  <div class="flight">
+    <div>
+      <p class="fl-dir">去程 ・ 那霸 OKA → 南大東 MMD</p>
+      <p class="fl-no">RAC861 ・ 上午班機</p>
+      <p class="fl-time">08:00<span>→</span>09:05</p>
+      <p class="fl-memo">抵達當天下午就能開始潛水</p>
+    </div>
+    <div>
+      <p class="fl-dir">回程 ・ 南大東 MMD → 那霸 OKA</p>
+      <p class="fl-no">RAC866 ・ 下午班機</p>
+      <p class="fl-time">15:40<span>→</span>16:55</p>
+      <p class="fl-memo">可銜接晚間由那霸返台的國際線</p>
+    </div>
+  </div>
+  <p class="note">航班時刻可能隨季節調整，訂票前請以 RAC 官方公告為準。</p>
+</section>
+
+<!-- ══ STAY ══ -->
+<section class="sec">
+  <p class="eyebrow">Stay</p>
+  <h2 class="sec-title">住宿・<strong>CORAZON リゾート</strong></h2>
+  <p class="lead">由島上在地潛水店自家經營的住宿，位在島上最熱鬧的在所地區，走路就能到餐廳和超市，也有自己的獨立庭院。</p>
+  <div class="rooms">
+    <div class="room">
+      <div class="ph r32" data-file="img/room_cabin.jpg"><img src="img/room_cabin.jpg" alt="獨棟小木屋" loading="lazy" decoding="async" onerror="this.remove()"/></div>
+      <h3 class="room-name">獨棟小木屋</h3>
+      <p class="room-cap">最多 4 位</p>
+      <p>2 張雙人床，3 人以上可在閣樓加鋪日式床墊。獨立衛浴（溫水淋浴、免治馬桶）、獨立洗衣機、迷你廚房、冰箱、微波爐、快煮壺、冷氣、電視與全套盥洗備品。</p>
+    </div>
+    <div class="room">
+      <div class="ph r32" data-file="img/room_container.jpg"><img src="img/room_container.jpg" alt="獨立貨櫃屋" loading="lazy" decoding="async" onerror="this.remove()"/></div>
+      <h3 class="room-name">獨立貨櫃屋</h3>
+      <p class="room-cap">1–2 位</p>
+      <p>雙人床，2 人入住可依需求加鋪地墊。房內有冷氣、迷你冰箱、洗手台、電視、快煮壺與毛巾；淋浴間、洗手間、洗衣機為設施內共用。</p>
+    </div>
+  </div>
+  <div class="stay-extra">
+    <p>住宿區旁就有寬敞的裝備沖洗槽、有屋頂的晾曬架，以及潛水員專用的熱水淋浴間，回房前就能把重裝備整理好。休憩露台晚上可以 BBQ，有機會吃到船長兼漁師親自捕到的龍蝦或石斑。</p>
+  </div>
+</section>
+
+<!-- ══ SELF CHECK ══ -->
+<section class="sec" id="check">
+  <p class="eyebrow">Self check</p>
+  <h2 class="sec-title">參加條件・<strong>自我檢核</strong></h2>
+  <p class="lead">點一下每個項目切換狀態。全部 ○ 就可以報名；有 △ 的項目，建議先來沖繩特訓。</p>
+  <div class="check">
+    <div class="check-group">
+      <p class="check-hd">必要條件</p>
+      <button class="check-item" data-req="1" data-s="">AOW 證照以上<span class="mark">未選</span></button>
+      <button class="check-item" data-req="1" data-s="">累計 100 支以上<span class="mark">未選</span></button>
+      <button class="check-item" data-req="1" data-s="">有船潛及放流經驗<span class="mark">未選</span></button>
+    </div>
+    <div class="check-group">
+      <p class="check-hd">建議能力（可特訓補足）</p>
+      <button class="check-item" data-s="">負浮力入水及躬身下潛<span class="mark">未選</span></button>
+      <button class="check-item" data-s="">穩定的中性浮力控制<span class="mark">未選</span></button>
+      <button class="check-item" data-s="">水面信號裝置施放<span class="mark">未選</span></button>
+    </div>
+    <div class="check-result" id="checkResult">請逐項確認你的狀況。</div>
+  </div>
+</section>
+
+<!-- ══ ITINERARY ══ -->
+<section class="sec" id="plan">
+  <p class="eyebrow">Itinerary</p>
+  <h2 class="sec-title">參考<strong>行程表</strong></h2>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-t="p4">4 日 3 夜</button>
+    <button class="tab" data-t="p3">3 日 2 夜</button>
+  </div>
+
+  <div class="plan on" id="p4">
+    <div class="day"><p class="day-no">DAY<b>1</b></p><div><p class="day-ttl">抵達與潛水<em>2–3 潛</em></p><ul><li>08:00 那霸起飛，09:05 抵達南大東島</li><li>進行 2–3 次潛水</li><li>晚餐在燒肉店或居酒屋</li></ul></div></div>
+    <div class="day"><p class="day-no">DAY<b>2</b></p><div><p class="day-ttl">全天潛水<em>3 潛</em></p><ul><li>全天進行 3 次潛水</li></ul></div></div>
+    <div class="day"><p class="day-no">DAY<b>3</b></p><div><p class="day-ttl">全天潛水・BBQ<em>3 潛</em></p><ul><li>全天進行 3 次潛水，有機會遠征北大東島</li><li>晚上在潛水店享用 BBQ</li></ul></div></div>
+    <div class="day"><p class="day-no">DAY<b>4</b></p><div><p class="day-ttl">島嶼觀光與返程</p><ul><li>租車自駕環島觀光至 14:00</li><li>15:40 搭機返回沖繩本島</li></ul></div></div>
+  </div>
+
+  <div class="plan" id="p3">
+    <div class="day"><p class="day-no">DAY<b>1</b></p><div><p class="day-ttl">抵達與潛水<em>2–3 潛</em></p><ul><li>08:00 那霸起飛，09:05 抵達南大東島</li><li>進行 2–3 次潛水</li><li>晚餐在燒肉店或居酒屋</li></ul></div></div>
+    <div class="day"><p class="day-no">DAY<b>2</b></p><div><p class="day-ttl">全天潛水・BBQ<em>3 潛</em></p><ul><li>全天進行 3 次潛水</li><li>晚上在潛水店享用 BBQ</li></ul></div></div>
+    <div class="day"><p class="day-no">DAY<b>3</b></p><div><p class="day-ttl">島嶼觀光與返程</p><ul><li>租車自駕環島觀光至 14:00</li><li>15:40 搭機返回沖繩本島</li></ul></div></div>
+  </div>
+  <p class="note">潛點與潛水支數會依當天海況、水流調整。北大東島遠征視天候與人數而定，不保證成行。</p>
+</section>
+
+<!-- ══ PRICE ══ -->
+<section class="sec" id="price">
+  <p class="eyebrow">Price</p>
+  <h2 class="sec-title"><strong>費用</strong></h2>
+  <!-- TODO：確認價格、開團日期、成團人數後替換 -->
+  <div class="price">
+    <div><p class="pr-lbl">4 日 3 夜</p><p class="pr-num">¥ ———<small>／人</small></p></div>
+    <div><p class="pr-lbl">3 日 2 夜</p><p class="pr-num">¥ ———<small>／人</small></p></div>
+  </div>
+  <div class="incl">
+    <div><h4>費用包含</h4><ul><li>（待填）</li></ul></div>
+    <div><h4>費用不含</h4><ul><li>那霸—南大東來回機票</li><li>住宿費</li><li>（待填）</li></ul></div>
+  </div>
+  <p class="note">開團日期與成團人數請透過下方表單詢問。</p>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="sec">
+  <p class="eyebrow">FAQ</p>
+  <h2 class="sec-title">常見問題</h2>
+  <div class="faq">
+    <button class="faq-q" aria-expanded="false">參加需要什麼資格？<span class="faq-arrow">▼</span></button>
+    <div class="faq-a">需要 AOW 證照以上、累計 100 支以上，並且有船潛及放流經驗。可以先用上方的自我檢核確認看看。</div>
+
+    <button class="faq-q" aria-expanded="false">條件還差一點，可以參加嗎？<span class="faq-arrow">▼</span></button>
+    <div class="faq-a">負浮力下潛、中性浮力、水面信號裝置這些能力都可以透過特訓補足。建議出發前先在沖繩跟我們潛一趟，再一起決定。</div>
+
+    <button class="faq-q" aria-expanded="false">可以岸潛嗎？<span class="faq-arrow">▼</span></button>
+    <div class="faq-a">不行。南大東島沒有可以岸潛的天然沙灘，所有潛水都是從小漁港出發的船潛。</div>
+
+    <button class="faq-q" aria-expanded="false">一定看得到鯨鯊或雙髻鯊嗎？<span class="faq-arrow">▼</span></button>
+    <div class="faq-a">不保證。大型生物要看運氣，2026 年鯨鯊共出現過 6 次。岩壁上的魚群和 White Hole 的地形，才是這趟比較確定的風景。</div>
+
+    <button class="faq-q" aria-expanded="false">回程可以接當天的回台班機嗎？<span class="faq-arrow">▼</span></button>
+    <div class="faq-a">回程 RAC866 約 16:55 抵達那霸，可以銜接晚間從那霸返台的國際線。實際請以訂票時的航班時刻為準，並預留轉機時間。</div>
+  </div>
+</section>
+
+<!-- ══ FORM ══ -->
+<section class="sec" id="join">
+  <p class="eyebrow">Inquiry</p>
+  <h2 class="sec-title">想去看看<strong>大東藍</strong>嗎</h2>
+  <p class="lead">填好以下資料，按下送出會開啟 LINE，內容已經幫你填好，直接傳給我們就可以。</p>
+  <div class="form">
+    <div class="form-grid">
+      <div><label class="form-lbl" for="f-name">稱呼</label><input class="form-input" id="f-name" type="text" placeholder="您的稱呼"/></div>
+      <div><label class="form-lbl" for="f-plan">方案</label>
+        <select class="form-input" id="f-plan"><option>4 日 3 夜</option><option>3 日 2 夜</option><option>還在考慮</option></select></div>
+      <div><label class="form-lbl" for="f-lv">潛水資歷</label>
+        <select class="form-input" id="f-lv"><option>AOW 以上，100 支以上</option><option>AOW 以上，未滿 100 支</option><option>OW，有意升級</option><option>其他</option></select></div>
+      <div><label class="form-lbl" for="f-pax">同行人數</label>
+        <select class="form-input" id="f-pax"><option>1 人</option><option>2 人</option><option>3–4 人</option><option>5 人以上</option></select></div>
+      <div style="grid-column:1/-1"><label class="form-lbl" for="f-month">希望出發時間</label><input class="form-input" id="f-month" type="text" placeholder="例如：2027 年 6 月中旬"/></div>
+    </div>
+    <button class="btn-submit" id="sendLine">用 LINE 送出詢問 ↗</button>
+    <p class="form-memo">香港或不使用 LINE 的朋友，也可以透過 Instagram 私訊我們。</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <p style="margin-bottom:1.25rem">本活動為潛水活動，非旅行業法上之旅行業務。住宿及交通為建議項目，需由旅客自行預訂及付款。</p>
+  <a class="btn-bv" href="https://lin.ee/nG1T1er">立即聯絡 Blue Vista ↗</a>
+  <p style="margin-top:1.5rem"><a href="../" style="text-decoration:none">← BV.trip 所有遠征</a></p>
+  <p style="margin-top:.5rem">© Blue Vista Dive · BV.trip · Okinawa</p>
+</footer>
+
+<script>
+/* FAQ */
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){
+    q.setAttribute('aria-expanded', q.getAttribute('aria-expanded')==='true'?'false':'true');
+  });
+});
+
+/* Tabs */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.plan').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    document.getElementById(t.dataset.t).classList.add('on');
+  });
+});
+
+/* Self check */
+var items=document.querySelectorAll('.check-item');
+var res=document.getElementById('checkResult');
+function evalCheck(){
+  var unset=0,reqNg=0,optNg=0;
+  items.forEach(function(i){
+    var s=i.dataset.s;
+    if(!s)unset++;
+    else if(s==='ng'){ if(i.dataset.req)reqNg++; else optNg++; }
+  });
+  if(unset){res.innerHTML='還有 '+unset+' 項未確認。';return;}
+  if(reqNg){res.innerHTML='必要條件還差一點。<b>建議先在沖繩累積經驗或特訓</b>，我們可以一起規劃。';return;}
+  if(optNg){res.innerHTML='資格符合，有幾項能力還可以加強。<b>建議出發前先來特訓</b>，到了南大東會更從容。';return;}
+  res.innerHTML='全部 ○ —— <b>可以報名了</b>。往下看行程，或直接傳訊息給我們。';
+}
+items.forEach(function(i){
+  i.addEventListener('click',function(){
+    var next={'':'ok','ok':'ng','ng':'ok'}[i.dataset.s];
+    i.dataset.s=next;
+    i.querySelector('.mark').textContent= next==='ok'?'○ 符合':'△ 還不行';
+    evalCheck();
+  });
+});
+
+/* LINE prefilled message */
+document.getElementById('sendLine').addEventListener('click',function(){
+  var v=function(id){return document.getElementById(id).value.trim()};
+  var msg='【南大東島遠征 詢問】\n'+
+    '稱呼：'+(v('f-name')||'—')+'\n'+
+    '方案：'+v('f-plan')+'\n'+
+    '潛水資歷：'+v('f-lv')+'\n'+
+    '同行人數：'+v('f-pax')+'\n'+
+    '希望出發時間：'+(v('f-month')||'—');
+  window.open('https://line.me/R/oaMessage/%40021cfmoc/?'+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>

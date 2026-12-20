@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小笠原諸島潛水行程 2027 | Blue Vista Dive</title>
+<meta name="description" content="溫柔巨人的水中音樂饗宴。世界自然遺產，2027年2月26日–3月3日。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --teal:#3dd6d6;
+  --ocean:#0a1a2e;
+  --text:#1a1a1a;
+  --sub:#666;
+  --bg:#fff;
+  --soft:#f7f8f9;
+  --border:rgba(0,0,0,0.08);
+  --r:12px;
+  --rs:8px;
+}
+body{font-family:'Noto Sans TC',sans-serif;color:var(--text);background:var(--bg);line-height:1.7;margin:0 auto;padding-bottom:72px;}
+
+/* ── RESPONSIVE WRAPPER ── */
+@media(min-width:768px){
+  body{background:var(--soft);}
+  .page-wrap{max-width:960px;margin:0 auto;background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,0.08);}
+  .hero{min-height:100vh;padding:4rem 5% 4rem;}
+  .hero-content{max-width:560px;}
+  .hero-title{font-size:58px;}
+  .hero-title span{font-size:24px;}
+  .hero-sub{font-size:15px;}
+  .desktop-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .desktop-cols .section{border-top:none;}
+  .desktop-cols .section:nth-child(odd){border-right:0.5px solid var(--border);}
+  .wh-grid{grid-template-columns:repeat(2,1fr);}
+  .wh-card.wide{grid-column:span 2;}
+  .wh-card img{height:240px;}
+  .wh-card.wide img{height:360px;}
+  .ferry-hero{height:420px;}
+  .ferry-hero-text{left:5%;right:5%;}
+  .ferry-title{font-size:28px;}
+  .ferry-moments{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+  .ferry-moment{flex-direction:column;}
+  .ferry-moment-img{width:100%;height:180px;}
+  .ferry-facilities{grid-template-columns:repeat(4,1fr);}
+  .ferry-fac img{height:140px;}
+  .section{padding:3rem 5%;}
+  .days{border-left:2px solid var(--border);padding-left:1.5rem;margin-left:1rem;}
+  .day{position:relative;}
+  .day-num{position:absolute;left:-2.75rem;background:var(--bg);padding:2px 0;}
+  .cost-summary{max-width:100%;width:100%;}
+  .info-grid{grid-template-columns:repeat(4,1fr);}
+  .info-card[style*="span 2"]{grid-column:span 2;}
+  .video-grid{grid-template-columns:repeat(2,1fr);}
+  .video-wrap{aspect-ratio:9/16;}
+  .video-wrap.wide{grid-column:span 2;aspect-ratio:16/9;}
+  .highlights{display:grid;grid-template-columns:1fr 1fr;}
+  .route{padding:0 2rem;}
+  .sticky-bar{max-width:960px;left:50%;transform:translateX(-50%);}
+  .cta-bottom{padding:5rem 5%;}
+  .cta-title{font-size:32px;}
+  .cta-btns{flex-direction:row;justify-content:center;}
+  .form-grid{grid-template-columns:1fr 1fr;}
+}
+@media(min-width:1200px){
+  .page-wrap{max-width:1100px;}
+  .hero-content{max-width:640px;}
+  .hero-title{font-size:68px;}
+  .wh-card img{height:280px;}
+  .wh-card.wide img{height:420px;}
+  .ferry-moment-img{height:200px;}
+}
+
+/* ── HERO ── */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem 1.5rem 2.5rem;position:relative;overflow:hidden;}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,15,30,0.92) 0%,rgba(5,15,30,0.45) 60%,rgba(5,15,30,0.2) 100%);}
+.hero-content{position:relative;z-index:1;}
+.eyebrow{font-size:11px;letter-spacing:0.18em;color:var(--teal);font-weight:400;margin-bottom:1rem;text-transform:uppercase;}
+.hero-title{font-family:'Noto Serif TC',serif;font-size:36px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:0.5rem;}
+.hero-title span{display:block;font-size:18px;font-weight:300;color:rgba(255,255,255,0.7);margin-top:0.25rem;}
+.hero-sub{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;border-left:2px solid var(--teal);padding-left:0.875rem;margin:1.25rem 0 2rem;}
+.hero-video-note{position:absolute;bottom:0.75rem;right:1rem;font-size:9px;color:rgba(255,255,255,0.3);line-height:1.5;text-align:right;z-index:1;max-width:220px;}
+
+/* ── WHALE SONG BAR ── */
+.whale-song-bar{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:1.25rem;padding:0.75rem 1rem;background:rgba(255,255,255,0.07);border:0.5px solid rgba(61,214,214,0.3);border-radius:6px;max-width:320px;}
+.whale-song-bar-label{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.1em;line-height:1.4;flex:1;}
+.whale-song-bar-label strong{display:block;color:rgba(255,255,255,0.85);font-weight:400;}
+.play-btn{width:36px;height:36px;border-radius:50%;background:var(--teal);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity 0.2s;}
+.play-btn:hover{opacity:0.85;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:0.875rem 1.75rem;border:none;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Noto Sans TC',sans-serif;text-decoration:none;}
+.btn-primary{background:var(--teal);color:var(--ocean);}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.75);border:0.5px solid rgba(255,255,255,0.25);}
+.hero-btns{display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:0;}
+.btn-line-icon{width:18px;height:18px;flex-shrink:0;}
+
+/* ── FORM ── */
+.form-section{padding:2.5rem 1.5rem;background:var(--bg);}
+@media(min-width:768px){.form-section{padding:3rem 5%;}}
+.form-wrap{background:var(--soft);border-radius:var(--r);padding:1.5rem;margin-top:1rem;}
+.form-note{font-size:12px;color:var(--sub);margin-bottom:1.25rem;line-height:1.6;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem;}
+@media(max-width:480px){.form-grid{grid-template-columns:1fr;}}
+.form-group{display:flex;flex-direction:column;gap:4px;}
+.form-label{font-size:11px;color:var(--sub);letter-spacing:0.06em;}
+.form-input,.form-select{width:100%;padding:0.625rem 0.875rem;border:0.5px solid var(--border);border-radius:var(--rs);font-size:13px;font-family:'Noto Sans TC',sans-serif;color:var(--text);background:#fff;outline:none;transition:border-color 0.2s;}
+.form-input:focus,.form-select:focus{border-color:var(--teal);}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0.75rem center;padding-right:2rem;}
+.form-submit{width:100%;margin-top:1rem;padding:0.875rem;background:var(--teal);color:var(--ocean);border:none;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Noto Sans TC',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.2s;}
+.form-submit:hover{opacity:0.88;}
+
+/* ── SECTIONS ── */
+.section{padding:2.5rem 1.5rem;}
+.section+.section{border-top:0.5px solid var(--border);}
+.section-alt{background:var(--soft);}
+.label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:1.25rem;}
+.section-title{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;margin-bottom:0.75rem;line-height:1.3;}
+
+/* ── WORLD HERITAGE ── */
+.wh-intro{font-size:14px;color:var(--sub);line-height:1.8;margin-bottom:1.5rem;}
+.wh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.wh-card{border-radius:var(--rs);overflow:hidden;position:relative;}
+.wh-card img{width:100%;height:140px;object-fit:cover;display:block;}
+.wh-card-label{position:absolute;bottom:0;left:0;right:0;padding:0.5rem 0.75rem;background:linear-gradient(to top,rgba(5,15,30,0.85),transparent);font-size:12px;font-weight:500;color:#fff;}
+.wh-card.wide{grid-column:span 2;}
+.wh-card.wide img{height:180px;}
+
+/* ── FERRY ── */
+.ferry-hero{position:relative;height:240px;overflow:hidden;}
+.ferry-hero img{width:100%;height:100%;object-fit:cover;display:block;}
+.ferry-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,15,30,0.8),transparent);}
+.ferry-hero-text{position:absolute;bottom:1.25rem;left:1.5rem;right:1.5rem;}
+.ferry-hero-text .label{margin-bottom:0.5rem;}
+.ferry-title{font-family:'Noto Serif TC',serif;font-size:20px;color:#fff;font-weight:600;}
+.ferry-moments{display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem;}
+.ferry-moment{display:flex;gap:12px;align-items:flex-start;}
+.ferry-moment-img{width:90px;height:72px;object-fit:cover;border-radius:var(--rs);flex-shrink:0;}
+.ferry-moment-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px;}
+.ferry-moment-desc{font-size:12px;color:var(--sub);line-height:1.6;}
+.ferry-facilities{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1.25rem;}
+.ferry-fac{border-radius:var(--rs);overflow:hidden;position:relative;}
+.ferry-fac img{width:100%;height:100px;object-fit:cover;display:block;}
+.ferry-fac-label{position:absolute;bottom:0;left:0;right:0;padding:4px 8px;background:rgba(5,15,30,0.7);font-size:11px;color:#fff;}
+
+/* ── ROUTE ── */
+.route{display:flex;align-items:flex-start;margin:1rem 0 0.5rem;}
+.stop{display:flex;flex-direction:column;align-items:center;min-width:64px;flex-shrink:0;}
+.stop-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);margin-bottom:8px;}
+.stop-dot.dim{background:#ccc;}
+.stop-name{font-size:12px;font-weight:500;color:var(--text);text-align:center;}
+.stop-sub{font-size:10px;color:var(--sub);text-align:center;margin-top:2px;}
+.route-line{flex:1;height:1px;background:#ddd;min-width:16px;margin-top:5px;position:relative;}
+.route-line::after{content:'';position:absolute;right:-4px;top:-3px;border:3px solid transparent;border-left:5px solid #ddd;}
+
+/* ── DAYS ── */
+.days{display:flex;flex-direction:column;}
+.day{display:flex;gap:1rem;padding:1.125rem 0;border-bottom:0.5px solid var(--border);}
+.day:last-child{border-bottom:none;}
+.day-num{font-size:11px;font-weight:500;color:var(--teal);min-width:36px;padding-top:2px;letter-spacing:0.05em;flex-shrink:0;}
+.day-date{font-size:12px;color:var(--sub);margin-bottom:2px;}
+.day-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:5px;}
+.day-detail{font-size:13px;color:var(--sub);line-height:1.65;}
+.dive-badge{display:inline-block;font-size:11px;padding:2px 10px;border-radius:4px;background:rgba(61,214,214,0.1);color:var(--teal);margin-top:6px;}
+
+/* ── HIGHLIGHTS ── */
+.highlights{display:flex;flex-direction:column;gap:1rem;}
+.highlight{display:flex;gap:1rem;align-items:flex-start;padding:1.125rem 1.25rem;background:#fff;border-radius:var(--r);border:0.5px solid var(--border);}
+.hl-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px;}
+.hl-body{font-size:13px;color:var(--sub);line-height:1.65;}
+
+/* ── VIDEO GRID ── */
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0.75rem;}
+.video-wrap{border-radius:var(--rs);overflow:hidden;background:#0d3550;aspect-ratio:9/16;}
+.video-wrap.wide{grid-column:span 2;aspect-ratio:16/9;}
+.video-wrap video{width:100%;height:100%;object-fit:cover;display:block;}
+
+/* ── COST ── */
+.cost-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.25rem;}
+.cost-item{background:#fff;padding:1.25rem 0.75rem;text-align:center;cursor:pointer;}
+.cost-item.active{background:rgba(61,214,214,0.06);}
+.cost-item-icon{font-size:16px;letter-spacing:0.05em;margin-bottom:4px;font-weight:500;}
+.cost-item-name{font-size:15px;font-weight:600;color:var(--text);}
+.cost-item-name small{font-size:11px;font-weight:400;color:var(--sub);display:block;}
+.cost-detail{display:none;border:0.5px solid var(--border);border-radius:var(--rs);overflow:hidden;margin-bottom:0.75rem;}
+.cost-detail.open{display:block;}
+.cost-detail-head{padding:0.75rem 1rem;background:var(--soft);font-size:13px;font-weight:500;border-bottom:0.5px solid var(--border);}
+.cost-row{display:flex;justify-content:space-between;align-items:flex-start;padding:0.65rem 1rem;font-size:13px;border-bottom:0.5px solid var(--border);}
+.cost-row:last-child{border-bottom:none;}
+.cost-label{color:var(--sub);flex:1;}
+.cost-val{font-weight:500;color:var(--text);text-align:right;flex-shrink:0;}
+.cost-val a{color:var(--teal);text-decoration:none;font-size:12px;}
+.cost-teal{color:var(--teal);}
+.cost-note{font-size:11px;color:var(--sub);line-height:1.8;padding:1rem;background:var(--soft);border-radius:var(--rs);border:0.5px solid var(--border);}
+
+/* ── INFO ── */
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.info-card{padding:1rem;background:var(--soft);border-radius:var(--rs);}
+.info-card-label{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sub);margin-bottom:5px;}
+.info-card-val{font-size:13px;font-weight:500;color:var(--text);line-height:1.4;}
+.req-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.req-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--sub);line-height:1.65;}
+.req-check{color:var(--teal);flex-shrink:0;margin-top:1px;}
+
+/* ── PILLS ── */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem;}
+.pill{font-size:12px;padding:4px 12px;border-radius:20px;border:0.5px solid var(--teal);color:var(--teal);background:rgba(61,214,214,0.05);}
+
+/* ── CTA BOTTOM ── */
+.cta-bottom{padding:3rem 1.5rem;background:var(--ocean);text-align:center;}
+.cta-title{font-family:'Noto Serif TC',serif;font-size:22px;color:#fff;font-weight:600;margin-bottom:0.625rem;}
+.cta-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:1.75rem;line-height:1.7;}
+.cta-btns{display:flex;flex-direction:column;align-items:center;gap:0.75rem;}
+
+/* ── STICKY ── */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(10,26,46,0.95);backdrop-filter:blur(8px);padding:0.875rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:100;border-top:0.5px solid rgba(255,255,255,0.08);max-width:480px;margin:0 auto;}
+.sticky-text{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.4;}
+.sticky-text strong{display:block;color:#fff;font-size:13px;font-weight:500;}
+.sticky-btn{display:inline-flex;align-items:center;gap:6px;padding:0.625rem 1.25rem;background:var(--teal);color:var(--ocean);border:none;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;text-decoration:none;font-family:'Noto Sans TC',sans-serif;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <video class="hero-img" autoplay muted loop playsinline>
+    <source src="trimmed1.MP4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="eyebrow">世界自然遺產 · 2027年 2月</div>
+    <div class="hero-title">
+      溫柔巨人的
+      <span>水中音樂饗宴</span>
+    </div>
+    <div class="hero-sub">
+      2–3月，座頭鯨在母島海域繁殖，以深邃的歌聲填滿整片海洋。<br>
+      牠們放鬆，你潛下去，靜靜聆聽。
+    </div>
+    <div class="hero-btns">
+      <a href="https://lin.ee/ldiPHZ9" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg class="btn-line-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        立即詢問
+      </a>
+      <a href="#reservation" class="btn btn-ghost" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'});return false;">
+        填寫意願
+      </a>
+    </div>
+    <div class="whale-song-bar">
+      <div class="whale-song-bar-label">
+        <strong>座頭鯨歌聲</strong>
+        水下實錄
+      </div>
+      <button class="play-btn" id="whaleSongBtn" onclick="toggleWhaleSong()">
+        <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#0a1a2e"><polygon points="5,3 19,12 5,21"/></svg>
+      </button>
+      <audio id="whaleSong" src="whale-song.mp3" loop autoplay></audio>
+    </div>
+  </div>
+  <div class="hero-video-note">※ 影片為去年水肺潛水途中，座頭鯨自行游近停留休息的畫面，非主動入水接觸鯨魚。</div>
+</section>
+
+<!-- ── WORLD HERITAGE ── -->
+<section class="section">
+  <div class="label">世界自然遺產</div>
+  <div class="section-title">東洋的加拉巴哥斯</div>
+  <p class="wh-intro">
+    小笠原諸島從未與大陸相連，孕育出世界唯一的獨特生態系。2011年被列入世界自然遺產，島上約440種植物、超過195種鳥類及無數海洋生物，是全球生物多樣性研究的重要基地。<br><br>
+    這裡沒有機場，只能靠一艘船抵達——正因為如此，它得以保持幾乎原始的樣貌。島上居民世代與這片生態共存，神社、農地、戰跡與森林並列，構成一種只有這裡才有的生活景觀。海底的世界同樣不妥協：Bonin Blue 是小笠原獨有的深藍透明度，在光線穿透的水柱中，一切生命都顯得格外立體。
+  </p>
+  <div class="wh-grid">
+    <div class="wh-card wide">
+      <img src="img/wh-aerial.jpg" alt="小笠原空拍">
+      <div class="wh-card-label">海洋——Bonin Blue</div>
+    </div>
+    <div class="wh-card">
+      <img src="img/wh-beach.jpg" alt="清澈海灘">
+      <div class="wh-card-label">母島の入江</div>
+    </div>
+    <div class="wh-card">
+      <img src="img/wh-milkyway.jpg" alt="銀河星空">
+      <div class="wh-card-label">光害零・天の川</div>
+    </div>
+    <div class="wh-card">
+      <img src="img/wh-shrine.jpg" alt="島內神社">
+      <div class="wh-card-label">島民の生活</div>
+    </div>
+    <div class="wh-card">
+      <img src="img/wh-cannon.jpg" alt="戰跡砲台">
+      <div class="wh-card-label">太平洋戰爭戰跡</div>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--sub);margin-top:0.75rem;line-height:1.6;">© 小笠原村観光局</p>
+</section>
+
+<!-- ── HIGHLIGHTS ── -->
+<section class="section section-alt">
+  <div class="label">為什麼去小笠原</div>
+  <div class="highlights">
+    <div class="highlight">
+      <div>
+        <div class="hl-title">水中音樂饗宴——座頭鯨之歌</div>
+        <div class="hl-body">在小笠原的座頭鯨繁殖季。公鯨會發出複雜且不斷演變的歌聲，頻率低沉、可傳遞數百公里。在母島海域潛水時，歌聲會直接穿透海水震動你的胸腔——不需要任何儀器，全身都是聆聽的媒介。<br><br>小笠原賞鯨協會規定禁止主動入水接觸鯨魚，但潛水途中牠們自行游近是自然發生的巧遇，此行以聆聽歌聲為主要體驗之一。</div>
+      </div>
+    </div>
+    <div class="highlight">
+      <div>
+        <div class="hl-title">大型鯊魚同遊</div>
+        <div class="hl-body">潔淨的深藍水域孕育大型鯊魚，遠離人類活動帶來純粹的野生相遇。</div>
+      </div>
+    </div>
+    <div class="highlight">
+      <div>
+        <div class="hl-title">爽快魚群放流</div>
+        <div class="hl-body">小笠原的魚群密度在日本屈指可數，大規模放流景象讓人屏息。</div>
+      </div>
+    </div>
+    <div class="highlight">
+      <div>
+        <div class="hl-title">真正的絕對秘境</div>
+        <div class="hl-body">世界自然遺產，沒有機場，24小時船程是唯一的入場券。這正是它被保護的原因。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VIDEOS ── -->
+<section class="section">
+  <div class="label">水下影像</div>
+  <div class="video-grid">
+    <div class="video-wrap">
+      <video autoplay muted loop playsinline>
+        <source src="video_614152738548744227-gvLk5Fzy.MP4" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-wrap">
+      <video autoplay muted loop playsinline>
+        <source src="video_614152684995871231-FPqezdvs.MP4" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-wrap">
+      <video autoplay muted loop playsinline>
+        <source src="video_614151831421714792-RJuXFmBG.MP4" type="video/mp4">
+      </video>
+    </div>
+    <div class="video-wrap">
+      <video autoplay muted loop playsinline>
+        <source src="video_614151825046110618-eJHg4kmd.MP4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ── FERRY ── -->
+<div class="ferry-hero">
+  <img src="img/ferry-bow.jpg" alt="小笠原丸">
+  <div class="ferry-hero-overlay"></div>
+  <div class="ferry-hero-text">
+    <div class="label" style="color:var(--teal);">小笠原丸</div>
+    <div class="ferry-title">船程，就是旅程的一部分</div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="label">渡輪體驗</div>
+  <p style="font-size:14px;color:var(--sub);line-height:1.8;margin-bottom:1.5rem;">
+    從竹芝出發的 24 小時，不只是移動——這段時間本身就是小笠原旅行的序幕與尾聲。
+  </p>
+  <div class="ferry-moments">
+    <div class="ferry-moment">
+      <img class="ferry-moment-img" src="img/ferry-tokyo-view.jpg" alt="從海上看東京">
+      <div class="ferry-moment-body">
+        <div class="ferry-moment-title">從海上看東京</div>
+        <div class="ferry-moment-desc">出港時，東京鐵塔、晴空塔、羽田機場從海面一一掠過——熟悉的景色，從海上看完全不同。</div>
+      </div>
+    </div>
+    <div class="ferry-moment">
+      <img class="ferry-moment-img" src="img/ferry-sunset.jpg" alt="太平洋夕陽">
+      <div class="ferry-moment-body">
+        <div class="ferry-moment-title">太平洋的夕陽</div>
+        <div class="ferry-moment-desc">入夜後船上自然形成聚會，大家把食物帶到甲板，在太平洋上一起看夕陽下沉。</div>
+      </div>
+    </div>
+    <div class="ferry-moment">
+      <img class="ferry-moment-img" src="img/ferry-boardgame.jpg" alt="桌遊大會">
+      <div class="ferry-moment-body">
+        <div class="ferry-moment-title">桌遊大會</div>
+        <div class="ferry-moment-desc">船上會舉辦小笠原在地居民主講的島嶼介紹，以及桌遊大會——24 小時一點都不無聊。</div>
+      </div>
+    </div>
+    <div class="ferry-moment">
+      <img class="ferry-moment-img" src="img/ferry-milkyway.jpg" alt="船上銀河">
+      <div class="ferry-moment-body">
+        <div class="ferry-moment-title">太平洋的銀河</div>
+        <div class="ferry-moment-desc">遠離陸地光害，甲板上能看到滿天銀河。小笠原丸的招牌看板在星空下格外迷人。</div>
+      </div>
+    </div>
+    <div class="ferry-moment">
+      <img class="ferry-moment-img" src="img/ferry-departure.jpg" alt="出港送別">
+      <div class="ferry-moment-body">
+        <div class="ferry-moment-title">島民的送別</div>
+        <div class="ferry-moment-desc">離港時，留守的島民會划小艇追船，把花圈拋向船上的旅客，是小笠原獨有的送別文化。</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;">
+    <div class="label">船艙設施</div>
+    <div class="ferry-facilities">
+      <div class="ferry-fac">
+        <img src="img/ferry-cabin.jpg" alt="二等寢台">
+        <div class="ferry-fac-label">二等寢台（推薦）</div>
+      </div>
+      <div class="ferry-fac">
+        <img src="img/ferry-lounge.jpg" alt="展望酒廊">
+        <div class="ferry-fac-label">展望酒廊</div>
+      </div>
+      <div class="ferry-fac">
+        <img src="img/ferry-locker.jpg" alt="置物箱">
+        <div class="ferry-fac-label">置物箱</div>
+      </div>
+      <div class="ferry-fac">
+        <img src="img/ferry-shower.jpg" alt="淋浴間">
+        <div class="ferry-fac-label">淋浴間</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="desktop-cols">
+<!-- ── ROUTE ── -->
+<section class="section section-alt">
+  <div class="label">行程路線</div>
+  <div class="route">
+    <div class="stop">
+      <div class="stop-dot dim"></div>
+      <div class="stop-name">竹芝</div>
+      <div class="stop-sub">出發</div>
+    </div>
+    <div class="route-line"></div>
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-name">父島</div>
+      <div class="stop-sub">中繼</div>
+    </div>
+    <div class="route-line"></div>
+    <div class="stop">
+      <div class="stop-dot"></div>
+      <div class="stop-name">母島</div>
+      <div class="stop-sub">核心潛點</div>
+    </div>
+    <div class="route-line"></div>
+    <div class="stop">
+      <div class="stop-dot dim"></div>
+      <div class="stop-name">竹芝</div>
+      <div class="stop-sub">解散</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ITINERARY ── -->
+<section class="section">
+  <div class="label">每日行程</div>
+  <div class="days">
+    <div class="day">
+      <div class="day-num">D1</div>
+      <div>
+        <div class="day-date">2/26（三）</div>
+        <div class="day-title">竹芝集合，出發</div>
+        <div class="day-detail">早上於竹芝碼頭集合，搭乘小笠原丸出發。船上一夜，迎接即將到來的秘境。</div>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-num">D2</div>
+      <div>
+        <div class="day-date">2/27（四）</div>
+        <div class="day-title">抵達父島 → 母島，第一潛</div>
+        <div class="day-detail">上午抵達父島，轉乘母島丸前往母島。抵達後安頓，下午進行第一潛。</div>
+        <span class="dive-badge">1潛</span>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-num">D3</div>
+      <div>
+        <div class="day-date">2/28（五）</div>
+        <div class="day-title">母島全日潛水</div>
+        <div class="day-detail">全天探索母島強流潛點，聆聽座頭鯨歌聲、大型鯊魚及壯觀魚群放流。</div>
+        <span class="dive-badge">3潛</span>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-num">D4</div>
+      <div>
+        <div class="day-date">3/1（六）</div>
+        <div class="day-title">母島全日潛水</div>
+        <div class="day-detail">繼續深探母島各潛點，每一潛都可能有不同的野生相遇。</div>
+        <span class="dive-badge">3潛</span>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-num">D5</div>
+      <div>
+        <div class="day-date">3/2（日）</div>
+        <div class="day-title">最後兩潛 → 母島出發</div>
+        <div class="day-detail">上午完成最後兩潛，轉乘返回父島，登上小笠原丸展開歸途。</div>
+        <span class="dive-badge">2潛</span>
+      </div>
+    </div>
+    <div class="day">
+      <div class="day-num">D6</div>
+      <div>
+        <div class="day-date">3/3（一）</div>
+        <div class="day-title">抵達竹芝，解散</div>
+        <div class="day-detail">上午抵達竹芝碼頭，行程結束。帶著海洋的記憶各自踏上歸途。</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /desktop-cols -->
+
+<!-- ── COST ── -->
+<section class="section">
+  <div class="label">費用說明</div>
+  <div class="cost-summary">
+    <div class="cost-item active" onclick="toggleCost('ferry',this)">
+      <div class="cost-item-icon">渡輪</div>
+      <div class="cost-item-name"><small>點擊展開</small></div>
+    </div>
+    <div class="cost-item" onclick="toggleCost('dive',this)">
+      <div class="cost-item-icon">潛水</div>
+      <div class="cost-item-name"><small>點擊展開</small></div>
+    </div>
+    <div class="cost-item" onclick="toggleCost('stay',this)">
+      <div class="cost-item-icon">住宿</div>
+      <div class="cost-item-name"><small>點擊展開</small></div>
+    </div>
+  </div>
+
+  <div class="cost-detail open" id="cost-ferry">
+    <div class="cost-detail-head">小笠原丸 渡輪費用（大人・片道・參考金額）</div>
+    <div class="cost-row">
+      <span class="cost-label">二等寢台 <span style="font-size:11px;">（推薦・含床位）</span></span>
+      <span class="cost-val">¥34,210 ×2</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">特二等寢台</span>
+      <span class="cost-val">¥45,410 ×2</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">母島丸 <span style="font-size:11px;">父島↔母島・參考金額</span></span>
+      <span class="cost-val"><a href="https://www.ogasawarakaiun.co.jp/service/hahajima.html" target="_blank" rel="noopener">小笠原海運官網 →</a></span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">包含項目</span>
+      <span class="cost-val" style="font-size:12px;font-weight:400;">燃油調整金・消費稅</span>
+    </div>
+    <div class="cost-note" style="border-radius:0;border-left:none;border-right:none;border-bottom:none;">
+      ※ 以上為參考金額，含燃油調整金及消費稅，以乘船月公告為準。<br>
+      ※ 2個月前開放預訂，我們將主動提醒告知並協助訂位。
+    </div>
+  </div>
+
+  <div class="cost-detail" id="cost-dive">
+    <div class="cost-detail-head">Blue Vista Dive 導潛費用</div>
+    <div class="cost-row">
+      <span class="cost-label">費用（9潛・全程）</span>
+      <span class="cost-val">¥136,800 / 人</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">包含項目</span>
+      <span class="cost-val" style="font-size:12px;font-weight:400;text-align:right;">午餐・導潛・氣瓶<br>保險・消費稅・接送・翻譯</span>
+    </div>
+  </div>
+
+  <div class="cost-detail" id="cost-stay">
+    <div class="cost-detail-head">母島民宿（3晚・參考金額）</div>
+    <div class="cost-row">
+      <span class="cost-label">費用（含早晚餐）</span>
+      <span class="cost-val">¥15,000~ / 晚</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">3晚合計（參考）</span>
+      <span class="cost-val">¥45,000~</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">包含項目</span>
+      <span class="cost-val" style="font-size:12px;font-weight:400;">早餐・晚餐</span>
+    </div>
+  </div><!-- /cost-stay -->
+</section>
+
+<!-- ── PAYMENT & CANCELLATION ── -->
+<section class="section">
+  <div class="label">付款及取消規則</div>
+  <div style="display:flex;flex-direction:column;gap:1rem;margin-top:0.5rem;">
+
+    <div style="border:0.5px solid var(--border);border-radius:var(--r);overflow:hidden;">
+      <div class="cost-detail-head" style="display:block;">Blue Vista Dive 導潛費</div>
+      <div class="cost-row">
+        <span class="cost-label">付款方式</span>
+        <span class="cost-val">報名後，刷卡結帳</span>
+      </div>
+      <div class="cost-row" style="border-bottom:none;">
+        <span class="cost-label">取消規則</span>
+        <span class="cost-val" style="text-align:right;font-size:12px;font-weight:400;color:var(--sub);">繳費後恕不接受30日內取消<br>可轉讓名額</span>
+      </div>
+    </div>
+
+    <div style="border:0.5px solid var(--border);border-radius:var(--r);overflow:hidden;">
+      <div class="cost-detail-head" style="display:block;">小笠原丸 船票</div>
+      <div class="cost-row">
+        <span class="cost-label">付款時間</span>
+        <span class="cost-val" style="font-size:12px;font-weight:400;text-align:right;">線上預約時即付款<br>（我們將提醒訂位時間）</span>
+      </div>
+      <div class="cost-row">
+        <span class="cost-label">變更規則</span>
+        <span class="cost-val" style="font-size:12px;font-weight:400;text-align:right;">日期・艙等各可免費變更1次<br>人數減少視為取消<br>第2次起視為取消</span>
+      </div>
+      <div style="padding:0.875rem 1rem;background:var(--soft);border-top:0.5px solid var(--border);">
+        <div style="font-size:11px;color:var(--sub);margin-bottom:0.5rem;letter-spacing:0.05em;font-weight:500;">取消手續費（每人・片道）</div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <tr style="border-bottom:0.5px solid var(--border);">
+            <td style="padding:6px 0;color:var(--sub);">出帆14日前</td>
+            <td style="padding:6px 0;text-align:right;font-weight:500;">¥1,000</td>
+          </tr>
+          <tr style="border-bottom:0.5px solid var(--border);">
+            <td style="padding:6px 0;color:var(--sub);">13日前〜2日前</td>
+            <td style="padding:6px 0;text-align:right;font-weight:500;">¥2,000 或 10%（取較高者）</td>
+          </tr>
+          <tr style="border-bottom:0.5px solid var(--border);">
+            <td style="padding:6px 0;color:var(--sub);">前日〜出發當天出帆前</td>
+            <td style="padding:6px 0;text-align:right;font-weight:500;">30%</td>
+          </tr>
+          <tr>
+            <td style="padding:6px 0;color:var(--sub);">出帆後</td>
+            <td style="padding:6px 0;text-align:right;font-weight:500;">100%</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div style="border:0.5px solid var(--border);border-radius:var(--r);overflow:hidden;">
+      <div class="cost-detail-head" style="display:block;">母島民宿</div>
+      <div class="cost-row">
+        <span class="cost-label">付款方式</span>
+        <span class="cost-val" style="font-size:12px;font-weight:400;text-align:right;">抵達後依民宿規則付款</span>
+      </div>
+      <div class="cost-row" style="border-bottom:none;">
+        <span class="cost-label">預訂協助</span>
+        <span class="cost-val" style="font-size:12px;font-weight:400;text-align:right;">可代為預訂及溝通</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── INFO + REQ ── -->
+<section class="section section-alt">
+  <div class="label">實用資訊</div>
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-label">出發日期</div>
+      <div class="info-card-val">2027年<br>2/26 – 3/3</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">行程天數</div>
+      <div class="info-card-val">6天<br>共 9 潛</div>
+    </div>
+    <div class="info-card" style="grid-column:span 2;">
+      <div class="info-card-label">集合地點</div>
+      <div class="info-card-val">東京・竹芝客船碼頭</div>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem;">
+    <div class="label">參加資格</div>
+    <ul class="req-list">
+      <li class="req-item"><span class="req-check">✓</span>持有 AOW 以上證照</li>
+      <li class="req-item"><span class="req-check">✓</span>50 潛以上實際下水經驗</li>
+      <li class="req-item"><span class="req-check">✓</span>具備船潛放流經驗</li>
+      <li class="req-item"><span class="req-check">✓</span>順暢的耳壓平衡、中性浮力控制及無繩下潛技巧<br><span style="font-size:12px;display:block;margin-top:3px;">（大部分潛點於強流中進行水中集合）</span></li>
+    </ul>
+  </div>
+  <div class="pills" style="margin-top:1.5rem;">
+    <div class="pill">中文帶隊</div>
+    <div class="pill">含接送</div>
+    <div class="pill">含保險</div>
+    <div class="pill">含午餐</div>
+    <div class="pill">含翻譯</div>
+  </div>
+</section>
+
+<!-- ── RESERVATION FORM ── -->
+<section class="form-section" id="reservation">
+  <div class="label">Reservation</div>
+  <div class="section-title" style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;margin-bottom:0.75rem;">快速填寫報名意願</div>
+  <div class="form-wrap">
+    <div class="form-note">填寫後 1–2 個工作日內回覆，無任何費用或義務。</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">姓名</label>
+        <input class="form-input" id="f-name" type="text" placeholder="您的稱呼">
+      </div>
+      <div class="form-group">
+        <label class="form-label">潛水資歷</label>
+        <select class="form-select" id="f-cert">
+          <option value="AOW，50支以上">AOW，50支以上</option>
+          <option value="AOW，未滿50支">AOW，未滿50支</option>
+          <option value="OW">OW</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">希望出發月份</label>
+        <select class="form-select" id="f-date">
+          <option value="2027年2月（確定開團）">2027年2月（確定開團）</option>
+          <option value="未來梯次">未來梯次</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">同行人數</label>
+        <select class="form-select" id="f-pax">
+          <option value="1人">1人</option>
+          <option value="2人">2人</option>
+          <option value="3人">3人</option>
+          <option value="4人以上">4人以上</option>
+        </select>
+      </div>
+    </div>
+    <button class="form-submit" onclick="submitForm()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      送出意願・前往 LINE
+    </button>
+  </div>
+</section>
+
+<!-- ── CTA BOTTOM ── -->
+<section class="cta-bottom">
+  <div class="cta-title">想搶這個名額？</div>
+  <div class="cta-sub">名額有限，歡迎先透過 LINE 詢問報價及行程詳情。<br>確認資格後為你保留位置。</div>
+  <div class="cta-btns">
+    <a href="https://lin.ee/ldiPHZ9" class="btn btn-primary" target="_blank" rel="noopener">LINE 詢問報價</a>
+    <a href="https://bluevistadive.com" class="btn btn-ghost" target="_blank" rel="noopener">返回 Blue Vista Dive</a>
+  </div>
+</section>
+
+</div><!-- /page-wrap -->
+
+<!-- ── STICKY ── -->
+<div class="sticky-bar">
+  <div class="sticky-text">
+    <strong>小笠原諸島 2/26 出發</strong>
+    座頭鯨季・名額有限
+  </div>
+  <a href="https://lin.ee/ldiPHZ9" class="sticky-btn" target="_blank" rel="noopener">LINE 詢問</a>
+</div>
+
+<script>
+function submitForm() {
+  var name = document.getElementById('f-name').value.trim() || '未填寫';
+  var cert = document.getElementById('f-cert').value;
+  var date = document.getElementById('f-date').value;
+  var pax  = document.getElementById('f-pax').value;
+  var msg = '【小笠原報名意願】\n姓名：' + name + '\n潛水資歷：' + cert + '\n希望出發：' + date + '\n同行人數：' + pax;
+  var lineUrl = 'https://line.me/R/oaMessage/@021cfmoc/?' + encodeURIComponent(msg);
+  window.open(lineUrl, '_blank');
+}
+function toggleCost(id, el) {
+  ['ferry','dive','stay'].forEach(function(i){
+    document.getElementById('cost-'+i).classList.remove('open');
+  });
+  document.querySelectorAll('.cost-item').forEach(function(e){
+    e.classList.remove('active');
+  });
+  document.getElementById('cost-'+id).classList.add('open');
+  el.classList.add('active');
+}
+function toggleWhaleSong() {
+  var audio = document.getElementById('whaleSong');
+  var btn = document.getElementById('whaleSongBtn');
+  if (audio.paused) {
+    audio.play();
+    btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#0a1a2e"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+  } else {
+    audio.pause();
+    btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#0a1a2e"><polygon points="5,3 19,12 5,21"/></svg>';
+  }
+}
+// 自動播放：等用戶第一次互動後啟動（瀏覽器限制）
+document.addEventListener('click', function startAudio() {
+  var audio = document.getElementById('whaleSong');
+  var btn = document.getElementById('whaleSongBtn');
+  if (audio.paused) {
+    audio.play().then(function(){
+      btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:#0a1a2e"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    }).catch(function(){});
+  }
+  document.removeEventListener('click', startAudio);
+}, {once: true});
+</script>
+</body>
+</html>

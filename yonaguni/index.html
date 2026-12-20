@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>與那國島 鎚頭鯊共游遠征 — BV.trip</title>
+<style>
+/* ── RESET & BASE ── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',sans-serif;
+  background:#fff;
+  color:#1a1a1a;
+  margin:0;
+  padding:0 0 4rem;
+}
+.content-wrap{
+  max-width:820px;
+  margin:0 auto;
+  padding:0 1.5rem;
+}
+
+/* ── BRAND TOKEN ── */
+:root{
+  --bv:#0ABFBC;        /* BV.trip 品牌青 */
+  --bv-dim:#089997;
+  --ink:#0A1628;       /* 深海墨藍 */
+  --ink2:#1e2d42;
+  --smoke:#f6f7f8;
+  --mist:#eef0f2;
+  --line:#e2e4e7;
+  --sub:#7a8393;
+  --white:#ffffff;
+}
+
+/* ── HERO (VIDEO BG) ── */
+.hero{
+  position:relative;
+  width:100%;
+  height:100svh;
+  min-height:560px;
+  max-height:860px;
+  overflow:hidden;
+  background:var(--ink);
+}
+.hero video{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:.55;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(10,22,40,0.3) 0%,rgba(10,22,40,0.7) 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  height:100%;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:3rem max(1.75rem, calc(50% - 380px)) 3rem;
+}
+.hero-badge{
+  display:inline-block;
+  font-size:10px;letter-spacing:.18em;
+  color:var(--bv);
+  border:1px solid var(--bv);
+  padding:4px 10px;border-radius:2px;
+  margin-bottom:1.5rem;
+  width:fit-content;
+}
+.hero-hook{
+  font-size:15px;font-weight:300;
+  color:rgba(255,255,255,0.7);
+  line-height:2;
+  letter-spacing:.06em;
+  margin-bottom:2rem;
+  max-width:440px;
+}
+.hero-hook em{
+  color:#fff;font-style:normal;font-weight:400;
+}
+.hero-title{
+  font-size:clamp(28px,5vw,42px);
+  font-weight:300;
+  color:#fff;
+  letter-spacing:.04em;
+  line-height:1.2;
+  margin-bottom:.5rem;
+}
+.hero-title strong{
+  font-weight:600;
+  color:var(--bv);
+}
+.hero-sub{
+  font-size:12px;letter-spacing:.1em;
+  color:rgba(255,255,255,0.5);
+  margin-bottom:2.5rem;
+}
+.hero-stats{
+  display:flex;gap:2rem;margin-bottom:2rem;
+}
+.stat-num{font-size:22px;font-weight:300;color:#fff;letter-spacing:.04em}
+.stat-unit{font-size:11px;color:var(--bv);margin-left:2px}
+.stat-lbl{font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,0.45);margin-top:3px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn-bv{
+  background:var(--bv);color:#fff;
+  border:none;border-radius:3px;
+  padding:11px 26px;font-size:12px;letter-spacing:.08em;font-weight:500;
+  cursor:pointer;text-decoration:none;
+}
+.btn-ghost{
+  background:transparent;color:#fff;
+  border:1px solid rgba(255,255,255,0.35);border-radius:3px;
+  padding:11px 26px;font-size:12px;letter-spacing:.08em;
+  cursor:pointer;text-decoration:none;
+}
+.hero-scroll{
+  position:absolute;bottom:2rem;right:3rem;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  opacity:.5;
+}
+.hero-scroll span{font-size:9px;letter-spacing:.14em;color:#fff}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,#fff,transparent)}
+
+/* ── SECTION BASE ── */
+.section{margin:3.5rem 0}
+.sec-label{
+  font-size:9px;letter-spacing:.2em;color:var(--bv);
+  margin-bottom:.6rem;display:block;
+}
+.sec-h2{
+  font-size:18px;font-weight:300;
+  letter-spacing:.06em;
+  color:var(--ink);
+  margin-bottom:1.25rem;
+  padding-bottom:.75rem;
+  border-bottom:1px solid var(--line);
+}
+.sec-h3{font-size:13px;font-weight:500;letter-spacing:.04em;margin:1.5rem 0 .6rem;color:var(--ink)}
+.prose{font-size:13px;line-height:2;color:var(--sub);letter-spacing:.03em}
+
+/* ── INTRO HOOK ── */
+.intro-hook{
+  padding:3rem 0 1rem;
+  border-bottom:1px solid var(--line);
+  margin-bottom:3.5rem;
+}
+.intro-hook-text{
+  font-size:clamp(15px,2.5vw,19px);
+  font-weight:300;
+  line-height:2.1;
+  letter-spacing:.06em;
+  color:var(--ink);
+}
+.intro-hook-text em{
+  font-style:normal;
+  color:var(--bv);
+  border-bottom:1px solid var(--bv);
+  padding-bottom:1px;
+}
+.intro-hook-sub{
+  margin-top:1.5rem;
+  font-size:12px;color:var(--sub);
+  line-height:1.9;letter-spacing:.04em;
+}
+
+/* ── PHOTO LAYOUTS ── */
+.photo-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:1rem 0}
+.photo-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:1rem 0}
+.photo-wide{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin:1rem 0}
+.photo-wide-rev{display:grid;grid-template-columns:2fr 3fr;gap:8px;margin:1rem 0}
+.pf{border-radius:4px;overflow:hidden;background:var(--mist);}
+.pf img{object-position:center;}
+.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-hero{height:280px}
+.ph-tall{height:260px}
+.ph-mid{height:210px}
+.ph-sq{height:200px}
+.ph-short{height:150px}
+.caption{font-size:10px;color:#bbb;letter-spacing:.06em;margin-top:4px}
+
+/* ── INFO BOX ── */
+.info-box{
+  background:var(--smoke);border-left:2px solid var(--bv);
+  padding:.85rem 1rem;margin:.75rem 0;
+  font-size:12px;line-height:1.9;color:var(--sub);
+}
+
+/* ── ISLAND SECTION (與那國說明) ── */
+.island-banner{
+  background:var(--ink);
+  border-radius:6px;
+  padding:2.5rem;
+  margin:1rem 0;
+  position:relative;overflow:hidden;
+}
+.island-banner::before{
+  content:'';
+  position:absolute;top:0;right:0;
+  width:200px;height:100%;
+  background:linear-gradient(to left,rgba(10,191,188,.06),transparent);
+}
+.island-label{font-size:9px;letter-spacing:.2em;color:var(--bv);margin-bottom:.75rem;display:block}
+.island-name{font-size:24px;font-weight:200;color:#fff;letter-spacing:.1em;margin-bottom:.5rem}
+.island-name strong{font-weight:500;color:var(--bv)}
+.island-tagline{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:.1em;margin-bottom:1.5rem}
+.island-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.island-fact-num{font-size:22px;font-weight:200;color:#fff;letter-spacing:.04em}
+.island-fact-unit{font-size:10px;color:var(--bv);margin-left:1px}
+.island-fact-lbl{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px;letter-spacing:.06em}
+.island-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:2;letter-spacing:.04em}
+
+/* ── FLIGHT ── */
+.flight-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.75rem 0}
+.flight-box{background:var(--smoke);border-radius:4px;padding:1rem;font-size:12px;color:var(--sub);line-height:2;letter-spacing:.03em}
+.fb-title{font-size:10px;letter-spacing:.14em;color:var(--bv);font-weight:500;margin-bottom:.5rem}
+
+/* ── ELIGIBILITY ── */
+.elig-wrap{border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:.75rem 0}
+.elig-head{background:var(--smoke);padding:.85rem 1.25rem}
+.elig-title{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--ink);margin-bottom:2px}
+.elig-sub{font-size:11px;color:var(--sub)}
+.elig-body{padding:.85rem 1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.elig-col-title{font-size:10px;letter-spacing:.1em;color:var(--sub);margin-bottom:.5rem}
+.elig-item{font-size:12px;color:var(--sub);padding:3px 0;display:flex;gap:6px;line-height:1.5}
+.elig-item.ok::before{content:"✓";color:var(--bv);font-weight:600;flex-shrink:0}
+.elig-item.ng::before{content:"△";color:#c89b3c;flex-shrink:0}
+.elig-cta{padding:.75rem 1.25rem;border-top:1px solid var(--line);font-size:11px;color:var(--sub)}
+.elig-cta a{color:var(--bv);text-decoration:none}
+
+/* ── GEAR ── */
+.gear-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.75rem 0}
+.gear-item{display:flex;align-items:center;gap:10px;padding:.75rem;background:var(--smoke);border-radius:4px}
+.gear-item img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:4px}
+.gear-name{font-size:12px;font-weight:500;color:var(--ink)}
+.gear-sub{font-size:10px;color:var(--sub);margin-top:2px}
+
+/* ── FEATURE CARDS ── */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:1rem 0}
+.feat-card{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.feat-img{height:80px;overflow:hidden;background:var(--mist)}
+.feat-img img{width:100%;height:100%;object-fit:cover}
+.feat-body{padding:.75rem}
+.feat-title{font-size:12px;font-weight:500;color:var(--ink);margin-bottom:3px}
+.feat-desc{font-size:11px;color:var(--sub);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1rem 0;align-items:start}
+.testi-card{padding:1rem;background:var(--smoke);border-radius:4px}
+.testi-q{font-size:28px;font-weight:200;color:var(--bv);line-height:.8;margin-bottom:.5rem}
+.testi-text{font-size:12px;color:var(--sub);line-height:1.8;margin-bottom:.75rem}
+.testi-name{font-size:11px;font-weight:500;color:var(--ink)}
+.testi-sub{font-size:10px;color:#bbb;margin-top:2px}
+
+/* ── ACCOM ── */
+.accom-layout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.75rem 0}
+.accom-main{border-radius:4px;overflow:hidden;height:240px}
+.accom-main img{width:100%;height:100%;object-fit:cover}
+.accom-sub{display:grid;grid-template-rows:1fr 1fr;gap:6px}
+.accom-sub-img{border-radius:4px;overflow:hidden}
+.accom-sub-img img{width:100%;height:115px;object-fit:cover}
+.accom-price-row{display:flex;gap:8px;margin-top:.75rem;flex-wrap:wrap}
+.price-chip{
+  background:var(--ink);color:#fff;
+  border-radius:3px;padding:6px 14px;
+  font-size:11px;letter-spacing:.06em;
+}
+.price-chip span{color:var(--bv);font-size:13px;font-weight:500;margin-right:2px}
+
+/* ── PRICE BANNER ── */
+.price-banner{
+  background:var(--ink);border-radius:6px;
+  padding:1.5rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;margin:1rem 0;flex-wrap:wrap;
+}
+.price-lbl{font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,0.4);margin-bottom:4px}
+.price-num{font-size:24px;font-weight:300;color:#fff;letter-spacing:.04em}
+.price-note{font-size:10px;color:rgba(255,255,255,0.35);margin-top:4px;line-height:1.6}
+
+/* ── TABLE ── */
+table{width:100%;border-collapse:collapse;font-size:12px;margin:.75rem 0}
+th{background:var(--smoke);text-align:left;padding:8px 12px;font-weight:500;font-size:11px;letter-spacing:.06em;border-bottom:1px solid var(--line);color:var(--ink)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top;line-height:1.8}
+td:first-child{font-weight:500;color:var(--ink);white-space:nowrap;width:100px}
+
+/* ── FAQ ── */
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{font-size:13px;padding:14px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink);letter-spacing:.03em}
+.faq-a{font-size:12px;color:var(--sub);line-height:1.9;padding-bottom:14px;display:none}
+.faq-arrow{font-size:12px;color:var(--bv);transition:transform .2s}
+
+/* ── IG SECTION ── */
+.ig-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.ig-icon{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ig-label{font-size:12px;color:var(--sub)}
+.ig-label a{color:var(--bv);text-decoration:none}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ig-wrap{border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--smoke);aspect-ratio:9/16;position:relative}
+.ig-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+
+/* ── FORM ── */
+.form-wrap{background:var(--smoke);border-radius:6px;padding:1.5rem;margin:1rem 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-lbl{font-size:10px;letter-spacing:.1em;color:var(--sub);margin-bottom:4px;display:block}
+.form-input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:3px;font-size:12px;background:#fff;color:var(--ink);outline:none}
+.form-input:focus{border-color:var(--bv)}
+.btn-submit{
+  width:100%;background:var(--bv);color:#fff;
+  border:none;border-radius:3px;padding:12px;
+  font-size:12px;letter-spacing:.1em;font-weight:500;
+  cursor:pointer;margin-top:4px;
+}
+
+/* ── SEASON BADGE ── */
+.badge{
+  display:inline-block;font-size:10px;letter-spacing:.1em;
+  color:var(--bv);border:1px solid var(--bv);
+  padding:3px 10px;border-radius:2px;margin-bottom:.75rem;
+}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--line);margin:3rem 0}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ HERO ═══ -->
+<div class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="hero_bg.mp4" type="video/mp4"/>
+  </video>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <span class="hero-badge">BV.trip — YONAGUNI ISLAND</span>
+
+    <p class="hero-hook">
+      水溫24度。黑潮帶著你往前。<br>
+      然後，<em>牠</em>從藍色的深處，慢慢浮上來。<br>
+      不是一隻。是五十隻。
+    </p>
+
+    <h1 class="hero-title">與那國島<br><strong>鎚頭鯊共游遠征</strong></h1>
+    <p class="hero-sub">HAMMERHEAD SHARK EXPEDITION · 日本最西端</p>
+
+    <div class="hero-stats">
+      <div>
+        <div><span class="stat-num">3</span><span class="stat-unit">年</span></div>
+        <div class="stat-lbl">連續舉辦</div>
+      </div>
+      <div>
+        <div><span class="stat-num">7</span><span class="stat-unit">潛</span></div>
+        <div class="stat-lbl">行程支數</div>
+      </div>
+      <div>
+        <div><span class="stat-num">4</span><span class="stat-unit">日</span></div>
+        <div class="stat-lbl">建議天數</div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn-bv" href="https://lin.ee/nG1T1er">立即詢問 ↗</a>
+      <a class="btn-ghost" href="#form">填寫意願</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</div>
+
+<div class="content-wrap">
+<!-- ═══════════════════════════════ INTRO HOOK ═══ -->
+<div class="intro-hook">
+  <p class="intro-hook-text">
+    這不是一般的潛水行程。<br>
+    BV.trip 是我們跟著你，<em>一起離開沖繩本島</em>，<br>
+    渡海前往日本最西端的離島，過夜、潛水、等待。<br>
+    等那群每年冬天才出現的鯊魚。
+  </p>
+  <p class="intro-hook-sub">
+    與那國島 · 每年12月–4月 · 最佳命中率在1–2月黑潮最強時<br>
+    BV.trip 是過夜遠征行程，與主網站沖繩本島一日行程性質不同
+  </p>
+</div>
+
+<!-- ═══════════════════════════ HAMMERHEAD 起源 ═══ -->
+<div class="section">
+  <span class="sec-label">STORY</span>
+  <h2 class="sec-h2">鎚頭鯊怎麼被發現的？</h2>
+
+  <div class="photo-wide">
+    <div>
+      <p class="prose">約在1980年代，與那國島當地潛水員在不常去的潛點，無意間發現了鎚頭鯊的蹤影。後續發現每年冬季至春季，可以觀察到大群聚集的罕見場景。</p>
+      <p class="prose" style="margin-top:1rem">至今尚未有任何研究能合理解釋其行為模式。推測夏季水溫升高時鯊群下潛至深水區，冬季水溫降至24度以下後，回到淺水層繁殖——這也是為什麼群體中年輕個體居多。</p>
+      <div class="info-box" style="margin-top:1rem">
+        <strong style="color:var(--ink)">錘頭雙髻鯊</strong>&ensp;<em style="color:#bbb;font-size:11px">Sphyrna zygaena</em><br>
+        分布印度洋、太平洋熱帶海域。體色灰色或橄欖色，以魟魚、硬骨魚等為食。胎生，孕期10–11月。目前 IUCN 評為「易危」物種。
+      </div>
+    </div>
+    <div>
+      <div class="pf ph-tall"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/DSCF6181.jpg" alt="鎚頭鯊群"/></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ DIVE SITE ═══ -->
+<div class="section">
+  <span class="sec-label">DIVE SITE</span>
+  <h2 class="sec-h2">潛點及潛水風格</h2>
+  <span class="badge">SEASON · 12月 – 隔年4月</span>
+
+  <div class="photo-grid-3">
+    <div>
+      <div class="pf ph-sq"><img src="hammerhead_silhouette.jpg" alt="仰拍鎚頭鯊"/></div>
+      <p class="caption">仰望鎚頭鯊群</p>
+    </div>
+    <div>
+      <div class="pf ph-sq"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/GOPR8674-scaled.jpg" alt="西崎"/></div>
+      <p class="caption">西崎潛點</p>
+    </div>
+    <div>
+      <div class="pf ph-sq"><img src="boat_departure.jpg" alt="出海"/></div>
+      <p class="caption">出海途中</p>
+    </div>
+  </div>
+
+  <p class="prose">與那國島西崎是全球少數可以近距離觀賞鎚頭鯊的地點之一。每年冬季，有機會與超過50隻鎚頭鯊共游。潛點位於島嶼西南側，對冬天的東北季風是天然屏障，出港後5分鐘即可抵達。</p>
+
+  <h3 class="sec-h3">水中帶隊方式</h3>
+  <div class="photo-grid-2" style="margin-bottom:.75rem">
+    <div class="pf ph-sq"><img src="https://bluevistadive.com/wp-content/uploads/2024/02/DSCF6161.jpg" alt="潛水員入水"/></div>
+    <div class="pf ph-sq"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/DSCF6233.jpg" alt="與鯊共游"/></div>
+  </div>
+  <p class="prose">黑潮大潮時潮流速度極快，大多潛點僅適合進階潛水員。前後各設一名潛導：前導維持較深水深尋找鯊魚蹤跡，後導手持水面信號裝置並維持10m水深監看整體隊伍。</p>
+</div>
+
+<!-- ═══════════════════════════ IG REELS 現場影片 ═══ -->
+<div class="section">
+  <span class="sec-label">FIELD FOOTAGE</span>
+  <h2 class="sec-h2">現場影片・真實紀錄</h2>
+  <div class="ig-header">
+    <div class="ig-icon">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+    </div>
+    <span class="ig-label">來自 <a href="https://www.instagram.com/bluevista_dive/" target="_blank">@bluevista_dive</a> 的真實水下紀錄</span>
+  </div>
+  <div class="ig-grid">
+    <div class="ig-wrap">
+      <iframe src="https://www.instagram.com/reel/DPtc5nHEo3I/embed/" allowfullscreen scrolling="no" allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share" loading="lazy"></iframe>
+    </div>
+    <div class="ig-wrap">
+      <iframe src="https://www.instagram.com/reel/DH0We3oPQ3Q/embed/" allowfullscreen scrolling="no" allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share" loading="lazy"></iframe>
+    </div>
+    <div class="ig-wrap">
+      <iframe src="https://www.instagram.com/reel/C3XhMkDv7gH/embed/" allowfullscreen scrolling="no" allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ 水中遺跡 ═══ -->
+<div class="section">
+  <span class="sec-label">BONUS DIVE</span>
+  <h2 class="sec-h2">建議加潛——與那國水中遺跡</h2>
+  <div class="photo-wide" style="margin-bottom:1rem">
+    <div class="pf" style="height:280px"><img src="ruins_steps.jpg" alt="水中遺跡階梯"/></div>
+    <div class="pf" style="height:280px"><img src="ruins_divers.jpg" alt="潛水員與遺跡"/></div>
+  </div>
+  <p class="prose">與那國島除了鎚頭鯊，還有一個全球潛水界都在討論的謎：水深5–27m處，有一片規則的階梯狀岩石結構，被稱為「與那國水中遺跡」。有人認為是人工建造的古文明遺址，有人認為是自然地質構造，至今無定論。</p>
+  <p class="prose" style="margin-top:.75rem">這裡是行程中建議加潛的潛點之一。光線從水面透下來的瞬間，整個遺跡在深藍裡散發出一種說不清楚的氣氛——無論你相不相信古文明，都很難不被它震懾。</p>
+  <div class="info-box" style="margin-top:.75rem">
+    水中遺跡不在 7 潛主行程內，如有興趣請於報名時告知，可安排額外加潛（費用另計）。
+  </div>
+</div>
+
+<!-- ═══════════════════════════ 與那國島 說明 ① ═══ -->
+<div class="section">
+  <span class="sec-label">DESTINATION</span>
+  <h2 class="sec-h2">與那國島——日本的盡頭</h2>
+
+  <div class="island-banner">
+    <span class="island-label">YONAGUNI ISLAND · OKINAWA · JAPAN</span>
+    <div class="island-name">与那国島<br><strong>日本最西端</strong></div>
+    <div class="island-tagline">JAPAN'S WESTERNMOST INHABITED ISLAND</div>
+    <div class="island-facts">
+      <div>
+        <div class="island-fact-num">111<span class="island-fact-unit">km</span></div>
+        <div class="island-fact-lbl">距台灣距離</div>
+      </div>
+      <div>
+        <div class="island-fact-num">509<span class="island-fact-unit">km</span></div>
+        <div class="island-fact-lbl">距沖繩本島</div>
+      </div>
+      <div>
+        <div class="island-fact-num">28<span class="island-fact-unit">km²</span></div>
+        <div class="island-fact-lbl">島嶼面積</div>
+      </div>
+    </div>
+    <p class="island-desc">與那國島比沖繩本島更靠近台灣，天氣好時甚至可以從島上看到宜蘭的山脈。島上人口僅約1,700人，沒有大型觀光設施，有的是無盡的大海、與那國馬，以及冬天從深海浮上來的鎚頭鯊。</p>
+  </div>
+
+  <div class="photo-grid-3" style="margin-top:1rem">
+    <div>
+      <div class="pf ph-short"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/DSCF5819.jpg" alt="日本最西端"/></div>
+      <p class="caption">日本國境最西端碑</p>
+    </div>
+    <div>
+      <div class="pf ph-short"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/DSCF5882.jpg" alt="與那國馬"/></div>
+      <p class="caption">島上的與那國馬</p>
+    </div>
+    <div>
+      <div class="pf ph-short"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/DSCF5862.jpg" alt="立神岩"/></div>
+      <p class="caption">地標立神岩</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ 交通 ═══ -->
+<div class="section">
+  <span class="sec-label">ACCESS</span>
+  <h2 class="sec-h2">如何抵達與那國島</h2>
+  <p class="prose" style="margin-bottom:1rem">與那國島無法直接從台灣飛抵，需經石垣島或沖繩那霸轉機。2026年起由 JAL 日本航空營運，台灣與香港旅客建議利用石垣島直飛班機轉乘。</p>
+
+  <div class="flight-grid">
+    <div class="flight-box">
+      <div class="fb-title">OUTBOUND · 去程</div>
+      JAL 直飛　那霸 → 與那國<br>
+      07:15 – 08:35<br>
+      12:20 – 13:45<br><br>
+      JAL 轉機　那霸 → 石垣 → 與那國<br>
+      07:15 – 10:40<br>
+      13:00 – 16:00
+    </div>
+    <div class="flight-box">
+      <div class="fb-title">RETURN · 回程</div>
+      JAL 直飛　與那國 → 那霸<br>
+      11:25 – 12:40<br><br>
+      JAL 轉機　與那國 → 石垣 → 那霸<br>
+      09:05 – 12:20<br>
+      18:50 – 21:00
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 與那國島 說明 ② 島上生活 ═══ -->
+<div class="section">
+  <span class="sec-label">ISLAND LIFE</span>
+  <h2 class="sec-h2">在島上的時光</h2>
+
+  <p class="prose">與那國島的步調和你認識的日本不同。這裡沒有便利商店連鎖、沒有觀光購物街，物資靠渡輪從石垣島補給，偶爾會斷貨。但也正因如此，島上的時間特別安靜——潛完水，在民宿曬著太陽發呆，或騎著自行車繞著島邊看海。這種什麼都不做的奢侈，在沖繩本島是找不到的。</p>
+
+  <div class="photo-wide-rev" style="margin-top:1rem">
+    <div style="display:grid;grid-template-rows:1fr 1fr;gap:6px">
+      <div class="pf" style="height:150px"><img src="island_goat.jpg" alt="島上山羊"/></div>
+      <div class="pf" style="height:150px"><img src="island_cats.jpg" alt="島上貓咪"/></div>
+    </div>
+    <div class="pf ph-mid"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/DSCF5882.jpg" alt="與那國馬"/></div>
+  </div>
+
+  <div class="info-box" style="margin-top:1rem">
+    島上物資價格比沖繩本島高約20–30%。建議自備零食與盥洗用品。藥局僅一間，不一定備有所需藥品。現金為主，部分店家不接受信用卡。
+  </div>
+</div>
+
+<!-- ═══════════════════════════ 住宿 ═══ -->
+<div class="section">
+  <span class="sec-label">ACCOMMODATION</span>
+  <h2 class="sec-h2">推薦住宿</h2>
+
+  <div class="accom-layout">
+    <div class="accom-main"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/yngn_fiesta5.jpg" alt="交誼廳"/></div>
+    <div class="accom-sub">
+      <div class="accom-sub-img"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/68cff7b29915450cc808e47d491b79a3.jpg" alt="海景陽台"/></div>
+      <div class="accom-sub-img"><img src="https://bluevistadive.com/wp-content/uploads/2023/11/7006bdcfcc10bf2c4ffd0417183e7de2.jpg" alt="店貓"/></div>
+    </div>
+  </div>
+
+  <p class="prose" style="margin-top:.75rem">「手作風格 × 輕鬆自在」風格青旅民宿，由熱情的屋主夫妻親自經營。有寬敞的共用交誼廳、屋頂露臺，以及會賴在你身上的店貓 Niao。</p>
+
+  <h3 class="sec-h3">行程餐食</h3>
+  <div class="photo-grid-2" style="margin-bottom:.75rem">
+    <div><div class="pf ph-sq"><img src="meal_curry.jpg" style="object-position:center 60%" alt="晚餐"/></div><p class="caption">民宿晚餐（咖哩）</p></div>
+    <div><div class="pf ph-sq"><img src="meal_soba.jpg" alt="午間蕎麥麵"/></div><p class="caption">島上午餐（蕎麥麵）</p></div>
+  </div>
+  <p class="prose">早晚餐由民宿自炊，午餐為日式便當或島上食堂。最後一天安排和牛壽喜燒套餐作為遠征的句點。</p>
+
+  <div class="accom-price-row">
+    <div class="price-chip">背包客房&ensp;<span>¥4,000</span>/ 人 · 晚</div>
+    <div class="price-chip">獨立雙人房&ensp;<span>¥8,000</span>/ 人 · 晚</div>
+  </div>
+  <p class="prose" style="margin-top:.5rem;font-size:11px">住宿費用於抵達後直接向民宿付款，不含在 BV.trip 費用內。</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem">
+    <span style="font-size:10px;background:var(--smoke);padding:3px 9px;border-radius:2px;color:var(--sub);letter-spacing:.06em">入住 15:00–18:30</span>
+    <span style="font-size:10px;background:var(--smoke);padding:3px 9px;border-radius:2px;color:var(--sub);letter-spacing:.06em">退房 10:00</span>
+    <span style="font-size:10px;background:var(--smoke);padding:3px 9px;border-radius:2px;color:var(--sub);letter-spacing:.06em">免費 Wi-Fi</span>
+    <span style="font-size:10px;background:var(--smoke);padding:3px 9px;border-radius:2px;color:var(--sub);letter-spacing:.06em">共用廚房</span>
+    <span style="font-size:10px;background:var(--smoke);padding:3px 9px;border-radius:2px;color:var(--sub);letter-spacing:.06em">屋頂露臺</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 參加條件 ═══ -->
+<div class="section">
+  <span class="sec-label">ELIGIBILITY</span>
+  <h2 class="sec-h2">我可以參加嗎？</h2>
+
+  <div class="elig-wrap">
+    <div class="elig-head">
+      <div class="elig-title">參加條件自我檢核</div>
+      <div class="elig-sub">全部綠色 → 可以報名　有△項目 → 建議先來特訓</div>
+    </div>
+    <div class="elig-body">
+      <div>
+        <div class="elig-col-title">必要條件</div>
+        <div class="elig-item ok">AOW 證照以上</div>
+        <div class="elig-item ok">累計50支以上</div>
+        <div class="elig-item ok">有船潛及放流經驗</div>
+      </div>
+      <div>
+        <div class="elig-col-title">建議能力（可特訓補足）</div>
+        <div class="elig-item ng">負浮力入水及躬身下潛</div>
+        <div class="elig-item ng">完美中性浮力控制</div>
+        <div class="elig-item ng">水面信號裝置施放</div>
+      </div>
+    </div>
+    <div class="elig-cta">沒有放流經驗？<a href="https://lin.ee/nG1T1er">聯絡我們安排行前特訓 ↗</a></div>
+  </div>
+
+  <h3 class="sec-h3">推薦器材</h3>
+  <div class="gear-grid">
+    <div class="gear-item">
+      <img src="fin_barracuda.png" alt="Gull Barracuda"/>
+      <div><div class="gear-name">Gull Barracuda</div><div class="gear-sub">橡膠系最強蛙鞋（教練指定）</div></div>
+    </div>
+    <div class="gear-item">
+      <img src="fin_warp.png" alt="Gull Warp"/>
+      <div><div class="gear-name">Gull Warp / Super Mew</div><div class="gear-sub">橡膠系次選，全力推薦</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ BV.trip 特點 ═══ -->
+<div class="section">
+  <span class="sec-label">WHY BV.TRIP</span>
+  <h2 class="sec-h2">為什麼選擇 BV.trip</h2>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-img"><img src="https://bluevistadive.com/wp-content/uploads/2023/04/DSCF5245.jpg" alt="中文嚮導"/></div>
+      <div class="feat-body"><div class="feat-title">中文嚮導全程</div><div class="feat-desc">全日文環境裡，中文帶領讓你不錯過任何細節</div></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-img"><img src="https://bluevistadive.com/wp-content/uploads/2023/04/DSCF5447-e1707525680319.jpg" alt="潛水輔助"/></div>
+      <div class="feat-body"><div class="feat-title">行前特訓支援</div><div class="feat-desc">水下強流環境有人陪，不會只有你一個人在掙扎</div></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-img"><img src="https://bluevistadive.com/wp-content/uploads/2023/04/Save-the-Date.png" alt="美照支援"/></div>
+      <div class="feat-body"><div class="feat-title">水下影像記錄</div><div class="feat-desc">單眼 + GoPro，把那個震撼的瞬間永遠留下</div></div>
+    </div>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-q">"</div>
+      <p class="testi-text">照片好好看！感谢感谢🙏 這次在你的提點下我也有再提升技術呢，繼續努力~</p>
+      <div class="testi-name">W.W.</div>
+      <div class="testi-sub">香港</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-q">"</div>
+      <p class="testi-text">最棒的旅程，志同道合的潛伴們，沒有垂頭喪氣，沒有負面情緒，每個人臉上都是疲憊但發自內心的愉悅，那種屬於海人的快樂。回憶裡更多是大家的歡聲笑語。謝謝bluevista的教練們，你們是我們安心的來源，讓我更享受沈浸在這一片深藍。<br><br><em style="color:var(--bv);font-style:normal">大海一直都在，我會一直回來。</em></p>
+      <div class="testi-name">V.C.</div>
+      <div class="testi-sub">台灣</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 費用 ═══ -->
+<div class="section">
+  <span class="sec-label">PRICING</span>
+  <h2 class="sec-h2">費用及注意事項</h2>
+
+  <div class="price-banner">
+    <div>
+      <div class="price-lbl">DIVE FEE · 潛水費用參考</div>
+      <div class="price-num">¥123,000 <span style="font-size:14px;color:rgba(255,255,255,.4)">/ 人</span></div>
+      <div class="price-note">
+        含：船費・氣瓶・配重・三餐・中文翻譯<br>
+        不含：機票・住宿（建議住宿另外付款）・租借器材
+      </div>
+    </div>
+    <a class="btn-bv" href="https://lin.ee/nG1T1er">詢問確切報價 ↗</a>
+  </div>
+
+  <table>
+    <tr><th>活動日期</th><td>4人即可開放，建議4日3夜<br><strong>2027確定開團：01/28 – 01/31</strong></td></tr>
+    <tr><th>潛水支數</th><td>7潛（第8支以上另計）</td></tr>
+    <tr><th>參加條件</th><td>AOW以上，50支以上，有放流潛水經驗</td></tr>
+    <tr><th>費用包含</th><td>船費、氣瓶、配重、三餐（午便當 + 早晚簡餐）、中文翻譯</td></tr>
+    <tr><th>費用未包含</th><td>機票、住宿、租借器材</td></tr>
+    <tr><th>取消退款</th><td>繳費後恕不接受30日內取消，可轉讓名額。因天氣取消潛水，扣除行政費後退費。</td></tr>
+    <tr><th>注意事項</th><td>本活動為潛水活動，非旅行業法上之旅行業務。住宿及交通為建議項目，需由旅客自行付款。</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════ FAQ ═══ -->
+<div class="section">
+  <span class="sec-label">FAQ</span>
+  <h2 class="sec-h2">常見問題</h2>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggle(this)">什麼季節能看到鎚頭鯊？<span class="faq-arrow">↓</span></div>
+    <div class="faq-a">主要是冬天，水溫不夠低鎚頭鯊就不出現。主力季節為12月到隔年4月，1–2月黑潮最強時命中率最高。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggle(this)">沒有放流經驗可以參加嗎？<span class="faq-arrow">↓</span></div>
+    <div class="faq-a">建議先在本店進修。日本放流風格偏運動型，需主動控制方向與位置，與東南亞隨波逐流的方式不同。通常1–2次特訓即可準備好，歡迎聯絡我們討論。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggle(this)">島上餐食和購物怎麼安排？<span class="faq-arrow">↓</span></div>
+    <div class="faq-a">早晚餐為民宿自炊簡餐，午餐為日式便當，最後一天安排和牛壽喜燒套餐。島上物資有限，物價比本島高，強烈建議自備零食與日用品。部分商店只收現金。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggle(this)">BV.trip 和主網站的沖繩行程有什麼不同？<span class="faq-arrow">↓</span></div>
+    <div class="faq-a">主網站的行程是沖繩本島出發的一日體驗或遊覽潛水。BV.trip 是跨島遠征過夜行程，最少4天，需要一定潛水資歷，費用以潛水服務為主，住宿建議但需自行預訂及付款。</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggle(this)">住宿費用怎麼付款？<span class="faq-arrow">↓</span></div>
+    <div class="faq-a">住宿費用（背包客房 ¥4,000 / 獨立雙人房 ¥8,000）於抵達民宿後直接向屋主付款，不含在 BV.trip 潛水費用內。請準備日圓現金。</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ FORM ═══ -->
+<div class="section" id="form">
+  <span class="sec-label">RESERVATION</span>
+  <h2 class="sec-h2">快速填寫報名意願</h2>
+  <div class="form-wrap">
+    <p class="prose" style="margin-bottom:1rem">填寫後1–2個工作日內回覆，無任何費用或義務。</p>
+    <div class="form-grid">
+      <div><label class="form-lbl">姓名</label><input class="form-input" type="text" placeholder="您的稱呼"/></div>
+      <div><label class="form-lbl">潛水資歷</label>
+        <select class="form-input">
+          <option>AOW，50支以上</option>
+          <option>AOW，未滿50支</option>
+          <option>OWD，有意向升級</option>
+          <option>其他</option>
+        </select>
+      </div>
+      <div><label class="form-lbl">希望出發月份</label>
+        <select class="form-input">
+          <option>2027年1月（確定開團）</option>
+          <option>2026年12月</option>
+          <option>2027年2月</option>
+          <option>2027年3月</option>
+          <option>其他月份</option>
+        </select>
+      </div>
+      <div><label class="form-lbl">同行人數</label>
+        <select class="form-input">
+          <option>1人</option><option>2人</option>
+          <option>3–4人</option><option>5人以上</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-submit" onclick="sendToLine()">送出意願 · 前往 LINE ↗</button>
+  </div>
+</div>
+
+<div style="text-align:center;padding:2rem 0 1rem;border-top:1px solid var(--line)">
+  <p style="font-size:10px;color:#ccc;letter-spacing:.08em;margin-bottom:1.25rem">本活動為潛水活動，非旅行業法上之旅行業務。住宿及交通為建議項目，需由旅客自行付款。</p>
+  <a class="btn-bv" href="https://lin.ee/nG1T1er">立即聯絡 Blue Vista ↗</a>
+  <p style="font-size:10px;color:#bbb;margin-top:1.5rem;letter-spacing:.06em">© Blue Vista Dive · BV.trip · Okinawa</p>
+</div>
+
+<script>
+function toggle(el){
+  var a=el.nextElementSibling;
+  var arrow=el.querySelector('.faq-arrow');
+  if(a.style.display==='block'){
+    a.style.display='none';
+    arrow.style.transform='';
+  }else{
+    a.style.display='block';
+    arrow.style.transform='rotate(180deg)';
+  }
+}
+
+function sendToLine(){
+  var form = document.getElementById('form');
+  var inputs = form.querySelectorAll('.form-input');
+  var name    = inputs[0].value.trim() || '（未填）';
+  var level   = inputs[1].value;
+  var month   = inputs[2].value;
+  var members = inputs[3].value;
+
+  // 驗證姓名
+  if(!inputs[0].value.trim()){
+    inputs[0].focus();
+    inputs[0].style.borderColor = '#e05555';
+    inputs[0].placeholder = '請填寫姓名';
+    return;
+  }
+
+  var msg =
+    '【與那國島 鎚頭鯊共游遠征 報名意願】\n' +
+    '───────────────\n' +
+    '姓名：' + name + '\n' +
+    '潛水資歷：' + level + '\n' +
+    '希望出發月份：' + month + '\n' +
+    '同行人數：' + members + '\n' +
+    '───────────────\n' +
+    '請問目前是否有名額？謝謝！';
+
+  var encoded = encodeURIComponent(msg);
+  var url = 'https://line.me/R/oaMessage/%40021cfmoc/?text=' + encoded;
+  window.open(url, '_blank');
+}
+</script>
+</div><!-- /content-wrap -->
+</body>
+</html>
